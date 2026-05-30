@@ -1,0 +1,109 @@
+Para fundamentar este estudo, foi realizada uma Revisão Sistemática da Literatura (RSL) seguindo as diretrizes propostas por Kitchenham. O objetivo foi identificar, analisar e interpretar de forma imparcial e repetível as evidências científicas disponíveis sobre a interseção entre Engenharia de Software e Gamificação. Optou-se por uma estratégia de busca exploratória para  uma cobertura ampla da área, dada a natureza recente da aplicação de elementos de jogos em processos de software\cite{Kitchenham}. Os detalhes metodológicos, incluindo o protocolo de pesquisa utilizado, encontram-se documentados no Apêndice \ref{ap:protocolo_rsl}.
+
+\section{Introdução}
+A gamificação iniciou na área de educação com objetivo de motivar e engajar os alunos no aprendizado, na forma de aprender brincando, conforme descrito por De Almeida Souza et al. \cite{de_almeida_souza_games_2017}. Na engenharia de software, o uso da gamificação começou por volta de 2016, segundo Marques et al. \cite{marques_gamifying_2017}, para motivar e engajar o time de desenvolvimento, e cada vez mais vem se popularizando no meio profissional para o desenvolvimento de software.
+\section{Condução}
+A seguir os  aspectos mais relevantes e os parâmetros utilizados para realizar a revisão Sistemática da Literatura (RSL).
+
+\subsection{Objetivo} 
+Esta RSL tem como objetivo mapear a interseção entre Engenharia de Software e Gamificação, buscando uma cobertura  das evidências científicas disponíveis. Para identificar as subáreas da Engenharia de Software contempladas, as técnicas de gamificação aplicadas em contextos organizacionais e os respectivos efeitos observados no engajamento e produtividade das equipes.
+\subsection{Questão de Pesquisa}
+As questões de pesquisa foram elaboradas para identificar as áreas da Engenharia de Software que utilizam gamificação, os efeitos observados e as técnicas empregadas, direcionando o projeto para um alinhamento científico.
+
+%REVISÃO Não ficou claro para mim, como essas perguntas contribuem para o seu trabalho. Ao invés de ficar olhando a ESW de forma geral, pq não focar logo na área de gestão, o qual é o foco do seu trabalho? Outra coisa, como os resultados das questões contribuem para o trabalho que insumos geram para as próximas fases do tarbalho.
+\begin{enumerate}
+    \item Q.1: Em quais áreas da engenharia de software a gamificação tem sido utilizada?
+    \item Q.2: Quais são os principais efeitos observados na aplicação da gamificação nessas áreas da engenharia de software?
+    \item Q.3:Quais são as técnicas de gamificação utilizadas nessas áreas da engenharia de software?
+\end{enumerate}
+
+\subsection{Análise dos Resultados}
+Nesta seção, apresentam-se os resultados obtidos para as questões de pesquisa deste estudo, sintetizados a partir das evidências encontradas na literatura selecionada.
+
+\subsubsection{Q1: Em quais áreas da Engenharia de Software a gamificação tem sido utilizada?}
+A Revisão Sistemática da Literatura (RSL) revelou que a aplicação da gamificação na Engenharia de Software não é homogênea, concentrando-se em subáreas onde o fator humano, a colaboração e o engajamento são críticos para o sucesso dos processos. A análise dos artigos selecionados permitiu categorizar as evidências em cinco domínios principais:
+\begin{itemize}
+    \item Gestão de Projetos e Processos Ágeis: Esta área concentra o maior volume de evidências, focando na precisão de dados gerenciais e na adesão a rituais. \cite{de_paula_porto_improving_2019} demonstram o uso de plataformas como o \textit{Habitica} para mitigar a resistência ao preenchimento de \textit{timesheets}. Observou-se também uma forte tendência na gamificação de frameworks como \textit{Scrum} e \textit{Scrumban} \cite{scrumban_2016, sisomboon_engaging_2019}, utilizando pontuações e medalhas para incentivar a disciplina nas \textit{sprints}.
+
+    \item Engenharia de Requisitos (ER): A gamificação atua como facilitadora no engajamento de \textit{stakeholders}. O uso da plataforma \textit{GARUSO} \cite{kolpondinos_garuso_2020} exemplifica como envolver voluntariamente participantes externos na priorização de requisitos. Em contextos de sistemas legados no setor público, o uso de jogos sérios auxilia na superação da resistência a mudanças e na análise crítica de processos \cite{alexandrova_requirements_2020}.
+
+    \item Desenvolvimento de Software: O foco recai sobre a qualidade do código e adoção de boas práticas. Ferramentas como a \textit{Gamekins} \cite{straubinger_gamekins_2022} ilustram a integração da gamificação diretamente no fluxo de Integração Contínua (CI/CD), promovendo atividades de refatoração e revisão por pares através de desafios técnicos.
+
+    \item Testes de Software:  Considerada uma atividade frequentemente exaustiva, a área de testes utiliza a gamificação para transformar a busca por falhas em uma tarefa motivadora \cite{fraser_gamification_2017}. Destacam-se as ferramentas \textit{GERRY} \cite{garaccione_gerry_2022}, para testes de interface, e a introdução de mecânicas de jogo para incentivar a prática de \textit{Test-Driven Development} (TDD).
+
+    \item Experiência do Usuário (UX):  A gamificação é aplicada durante o processo de design para motivar analistas a explorarem soluções centradas no usuário. Frameworks como o \textit{GLUX} são citados como meios de garantir que a usabilidade seja acompanhada de engajamento contínuo desde as fases iniciais de concepção do software.
+\end{itemize}
+
+\subsubsection{Q2: Quais são os principais efeitos observados na aplicação da gamificação na Engenharia de Software?}
+
+Os estudos selecionados demonstram que os efeitos da gamificação superam o ganho de produtividade isolado, exercendo influência  sobre os aspectos comportamentais e psicológica dos indivíduos. Para compreender esses efeitos, deve estabelecer o conceito de \textit{engajamento}, definido como o estado de envolvimento, dedicação e absorção do indivíduo em suas atividades laborais. No domínio da Engenharia de Software, o engajamento manifesta-se pelo interesse ativo nas tarefas e pela motivação para realizar atividades complexas com alta qualidade \cite{stol_gamification_2022}.
+Os efeitos observados foram categorizados em resultados positivos e desafios críticos, conforme detalhado a seguir:
+
+\textbf{Efeitos Positivos e Benefícios}
+\begin{itemize}
+    \item Aumento do Engajamento e Motivação:  Este é o efeito mais citado na literatura. A introdução de elementos como pontos, medalhas (\textit{badges}) e níveis cria um senso de propósito e progresso. \cite{marques_improving} demonstra que o uso do framework 6D para gamificar o \textit{Scrum} melhora significativamente a adesão às práticas ágeis. 
+    \item Melhoria na Qualidade e nos Processos: A gamificação incentiva a adoção de boas práticas. Na área de testes, o uso de ferramentas gamificadas como a \textit{GERRY} e a \textit{Gamekins} resulta em uma cobertura de testes mais ampla e em um ambiente de trabalho mais motivador para os \textit{testers} \cite{pedreira2024}.
+    \item Colaboração e Coesão de Equipe: Elementos gamificados atuam como facilitadores da dinâmica de grupo, promovendo a integração entre profissionais de diferentes níveis de experiência e alinhando objetivos individuais aos do projeto \cite{munoz_applying_2019}.
+    \item Sustentabilidade e UX: A integração de princípios de \textit{User Experience} (UX) com gamificação, como proposto no framework \textit{GLUX}, favorece não apenas a satisfação do usuário final, mas também o bem-estar e a motivação dos desenvolvedores em ciclos ágeis \cite{kruchten_enhancing_2024}.
+\end{itemize}
+
+\textbf{Desafios e Efeitos Adversos}
+
+A literatura científica também alerta para riscos substanciais que podem comprometer a eficácia da gamificação se não forem devidamente gerenciados:
+
+\begin{itemize}
+    \item Comprometimento da Qualidade (\textit{Gaming the System}): O efeito observado por \cite{moldon_how_2021} ao analisar o GitHub foi que desenvolvedores podem focar excessivamente em métricas de "sequência de atividade" (\textit{streaks}), realizando contribuições mínimas ou de baixa qualidade apenas para manter o \textit{status} gamificado.
+    \item Impacto Inconclusivo na Produtividade: Diferente do engajamento, a produtividade direta nem sempre apresenta ganhos claros. \cite{neto_case_2019} apontam que, embora a participação aumente, o impacto final na entrega depende de fatores contextuais e da métrica utilizada (como o Índice de Eficiência de Valor - IEV) \cite{soares_analysis_2021}.
+    \item Competição Excessiva: Sem o planejamento, a gamificação pode gerar um clima de competição hostil, desviando o foco dos objetivos coletivos do projeto e gerando estresse desnecessário \cite{munoz_applying_2019}.
+\end{itemize}
+
+Em suma, a gamificação na Engenharia de Software é uma ferramenta para otimizar o fator humano mas seu sucesso depende de uma implementação que considere aspectos psicológicos e evite o foco exclusivo em métricas quantitativas.
+
+\subsubsection{Q3: Quais são as técnicas de gamificação utilizadas nas áreas da Engenharia de Software?}
+
+As técnicas de gamificação constituem estratégias para estabelecer interação e motivação em atividades laborais. A análise dos estudos mapeados identifica a aplicação de elementos e frameworks para estruturar o engajamento na Engenharia de Software.
+
+García et al. \cite{garcia_framework_2017} propõem um framework fundamentado em técnicas utilizando metas, recompensas, desafios e feedback. A estrutura inclui diretrizes para integração desses elementos nos processos de trabalho e uma arquitetura modular para suportar a implementação em ferramentas de desenvolvimento \cite{pedreira_architecture_2020}. 
+
+Na área de testes de software, as evidências apontam para o uso de sistemas de pontuação e classificações. As ferramentas GERRY e Gamekins utilizam feedback em tempo real e desafios baseados em cobertura de código para orientar o comportamento dos testadores \cite{garaccione_gerry_2022, straubinger_gamekins_2022}. Fulcini et al. \cite{review_fulcini} observam que, embora rankings e recompensas aumentem o envolvimento, a implementação exige adaptação aos perfis dos usuários e à cultura organizacional.
+
+No domínio da Engenharia de Requisitos, Silva et al. \cite{silva_applying_2023} avaliaram no projeto PRIUS com suporte do framework Octalysis. A incorporação de elementos gamificados resultou em colaboração entre stakeholders e uma seleção de requisitos alinhada aos objetivos do projeto. De forma semelhante, a plataforma GARUSO utiliza feedback contínuo para manter a participação na elicitação de requisitos \cite{kolpondinos_garuso_2020}.
+
+A convergência tecnológica é registrada na literatura por Solomon et al. \cite{oyelere_blockchain_nodate} e Korkmaz et al. \cite{korkmaz_sustainable_2019}, que descrevem a integração de \textit{blockchain} com gamificação. Nesta abordagem, \textit{achievements} e \textit{badges} são registrados em rede para garantir a validade das conquistas e a transparência na gestão de recompensas.
+
+A ferramenta GamiDOC foi desenvolvida para apoiar o design e a avaliação de soluções gamificadas. Segundo  Bassanelli et al. \cite{bassanelli_gamidoc_2022} é integrado diretrizes baseadas em frameworks de gamificação, como Octalysis e MDA (Mecânico, Dinâmico, Estético), permitindo que designers criem sistemas gamificados alinhados a objetivos estratégicos e às necessidades do público-alvo. A GamiDOC também oferece funcionalidades para avaliar soluções existentes, analisando métricas de engajamento, eficácia e aderência aos objetivos propostos. Testes realizados em projetos reais demonstraram que a ferramenta é eficaz em estruturar o processo de design gamificado e identificar melhorias. O artigo conclui que a GamiDOC é uma contribuição significativa para a sistematização do design de gamificação, ajudando a superar desafios como alinhamento estratégico e avaliação objetiva de soluções gamificadas.
+
+As técnicas identificadas na RSL são sintetizadas nos seguintes grupos:
+
+\begin{itemize}
+    \item Sistemas de Pontuação e Medalhas (\textit{Badges}): Elementos aplicados para registrar o progresso e recompensar o cumprimento de tarefas em ferramentas como Gamekins e Zorro.
+    \item Quadros de Liderança (\textit{Leaderboards}): Técnicas utilizadas na gestão de projetos e testes para estabelecer comparação de desempenho entre os participantes.
+    \item Feedback em Tempo Real: Mecanismos que fornecem respostas imediatas sobre o desempenho, utilizados para orientar a correção de ações e a manutenção do foco.
+    \item Narrativas e Missões: Estruturação de tarefas em sequências temáticas para estabelecer contexto e progressão nas atividades de desenvolvimento.
+\end{itemize}
+
+
+\section{Discussão}
+Esta seção apresenta uma síntese crítica dos resultados obtidos na Revisão Sistemática da Literatura (RSL). O objetivo é estabelecer conexões entre a abrangência das áreas, os impactos comportamentais e a eficácia das técnicas aplicadas na Engenharia de Software.
+
+\subsection{Abrangência e Domínios de Aplicação (Q1)}
+A análise dos resultados indica que a gamificação se concentra em áreas onde o fator humano e a colaboração são determinantes para o sucesso do projeto. A prevalência em Gestão de Projetos e Engenharia de Requisitos sugere que a técnica visa estabelecer previsibilidade em tarefas com alto grau de subjetividade, como a estimativa de prazos ou a priorização de necessidades de stakeholders \cite{kolpondinos_garuso_2020, silva_applying_2023}. 
+
+A utilização de elementos lúdicos para mitigar resistências burocráticas, como o preenchimento de \textit{timesheets}, demonstra que a gamificação atua como um suporte administrativo para a tomada de decisão gerencial \cite{de_paula_porto_improving_2019}. A presença de estudos em metodologias ágeis, especificamente no framework \textit{Scrum}, reforça a aplicação da gamificação como meio para garantir a adesão a rituais de desenvolvimento \cite{scrumban_2016, sisomboon_engaging_2019}.
+
+\subsection{Impactos Comportamentais e o Risco do Foco Quantitativo (Q2)}
+Os achados revelam que o efeito da gamificação reside na alteração do estado psicológico do indivíduo, especificamente no aumento do engajamento e da satisfação laboral \cite{stol_gamification_2022}. Contudo, a discussão acadêmica aponta que o foco em métricas quantitativas e recompensas extrínsecas pode gerar comportamentos indesejados. 
+
+O fenômeno de \textit{gaming the system}, registrado por \cite{moldon_how_2021}, evidencia que a busca por manter \textit{status} ou sequências de atividade (\textit{streaks}) pode levar o desenvolvedor a priorizar o volume de contribuições em detrimento da qualidade técnica. Portanto, a eficácia da gamificação na Engenharia de Software depende do alinhamento entre os incentivos oferecidos e os objetivos de qualidade do produto, evitando que a competição prejudique a colaboração necessária em equipes de software \cite{neto_case_2019, munoz_applying_2019}.
+
+\subsection{Padronização e Metodologias de Implementação (Q3)}
+A recorrência de técnicas como sistemas de pontos, medalhas (\textit{badges}) e quadros de liderança demonstra uma padronização nas mecânicas utilizadas pela comunidade \cite{garcia_framework_2017, pedreira_architecture_2020}. Observa-se a transição de implementações isoladas para o uso de frameworks estruturados, como o Octalysis, para orientar o design das soluções gamificadas \cite{irawan_implementation_2021, silva_applying_2023}.
+
+A integração de tecnologias como \textit{blockchain} para o registro de conquistas acadêmicas e profissionais indica uma tendência para estabelecer transparência e imutabilidade nos sistemas de reconhecimento \cite{oyelere_blockchain_nodate, korkmaz_sustainable_2019}. A discussão sugere que a gamificação, quando fundamentada em modelos adaptativos e arquiteturas modulares, permite a personalização da experiência de acordo com o progresso do usuário, impactando a retenção de conhecimento e a eficiência nas atividades de teste e desenvolvimento \cite{garaccione_gerry_2022, tang_classroom_2022}.
+
+\section{Conclusão}
+A análise dos estudos selecionados indica que a gamificação possui potencial para alterar o engajamento e a motivação em equipes de desenvolvimento de software. A integração de elementos gamificados em fases como elicitação de requisitos, desenvolvimento e testes resulta em adesão a processos, colaboração e produtividade. Contudo, a implementação inadequada estabelece o risco de desvio de foco, onde o acúmulo de pontuações ou medalhas sobrepõe-se à qualidade das entregas técnicas. Este fenômeno reforça a necessidade de estabelecer objetivos claros e alinhados às metas de curto prazo para evitar resultados contraproducentes.
+
+Embora frameworks como MDA, MDE, Octalysis e 6D forneçam diretrizes para o design de experiências, as evidências demonstram que as implementações carecem de abordagem formal e integrada. A aplicação da gamificação ocorre, em geral, em fases isoladas do ciclo de vida do software, como UX ou testes, sem coordenação entre as etapas do processo ágil. Esta fragmentação caracteriza uma oportunidade para o desenvolvimento de propostas que utilizem frameworks de forma coordenada, permitindo a integração da gamificação em todo o fluxo da Engenharia de Software.
+
+Os resultados de curto prazo da gamificação apresentam indicadores positivos, mas a manutenção da estratégia a longo prazo impõe desafios relacionados à adaptação dos sistemas e à gestão da carga de trabalho. O design das mecânicas exige atenção às diferentes faixas etárias e perfis profissionais para atender às expectativas de grupos com diferentes níveis de experiência. A gamificação constitui uma ferramenta estratégica que depende do alinhamento entre os objetivos organizacionais e as necessidades dos profissionais para estabelecer a sustentabilidade da prática ao longo do tempo.

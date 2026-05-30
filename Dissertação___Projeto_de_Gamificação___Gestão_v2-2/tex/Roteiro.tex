@@ -1,0 +1,162 @@
+\section{Definição do Público-Alvo}
+Definir o público-alvo de uma gamificação envolve identificar quem são os participantes que irão interagir com o sistema gamificado. 
+
+O público-alvo da gamificação será a equipe de gestão dos contratos mas os outros grupos de profissionais estarão envolvidos, com foco em três principais grupos:
+
+\begin{itemize}
+    \item \textbf{Desenvolvedores}: Profissionais responsáveis pela codificação e implementação das funcionalidades do projeto. Eles serão motivados por desafios técnicos e pela oportunidade de aprimorar suas habilidades.
+    \item \textbf{Gerentes de Projetos, Scrum Masters e Prepostos}: Profissionais responsáveis pela gestão das equipes, pela entrega dos projetos dentro do prazo e orçamento e o representante que faz a ponte entre a empresa e cliente. A gamificação incentivará o cumprimento de metas, o acompanhamento do progresso das equipes e a comunicação eficaz.
+    \item \textbf{Analistas de Requisitos e Testadores}: Profissionais que lidam com a precisão dos requisitos e a garantia da qualidade do software entregue. Eles serão motivados pela melhoria contínua, cumprimento do escopo e validação dos sistemas antes de sua entrega.
+\end{itemize}
+
+
+\section{Tematização}
+A gamificação será tematizada como a \textbf{construção de uma nação digital}, onde os participantes assumem papéis essenciais na criação, desenvolvimento e manutenção de um país virtual que depende de projetos de software para prosperar. Neste contexto, cada equipe e indivíduo desempenha um papel crucial na evolução dessa nação digital, e suas conquistas impactam diretamente no progresso e crescimento dessa "nação".
+
+\section{Implementação}
+A gamificação será integrada diretamente nas ferramentas de trabalho da fábrica de software, utilizando plugins do \textbf{Jira} para automatizar a coleta de dados e o controle de pontuação. Os resultados serão consolidados e visualizados no \textbf{Confluence}, garantindo transparência e acesso a todos os envolvidos no processo. A seguir, estão algumas ideias para tornar a implementação mais robusta e eficaz:
+
+\subsection{Automatização de Controles de Pontuação no Jira}
+A gamificação será facilitada pela integração de plugins de gamificação no Jira, permitindo a automação de algumas tarefas e a atribuição de pontuação com base no desempenho e cumprimento de metas.
+\begin{itemize}
+    \item \textbf{Plugins de Gamificação do Jira}: Existem diversos plugins no Jira Marketplace que permitem a gamificação de tarefas, como o \textit{Jira Gamification Plugin} ou \textit{Jira Integration+ Gamify}, que podem ser estudados para implementação. Esses plugins oferecem:
+    \begin{itemize}
+        \item \textit{Pontuação Automática}: Atribui pontos automaticamente com base na conclusão de tarefas, no cumprimento de prazos e na resolução de problemas.
+        \item \textit{Quadros de Pontuação e Ranking}: Mostram o progresso de cada membro da equipe em termos de pontos, produtividade e metas atingidas, incentivando uma competição saudável.
+        \item \textit{Níveis e Conquistas}: Permite que os membros avancem para novos níveis à medida que acumulam pontos, desbloqueando conquistas que podem ser visualizadas por toda a equipe.
+    \end{itemize}
+
+    \item \textbf{Regras Personalizadas de Pontuação}: Pontos podem ser atribuídos para diversas ações dentro do Jira, como:
+    \begin{itemize}
+        \item \textit{Concluir Tarefas}: Pontos por concluir issues ou tarefas dentro do prazo estipulado.
+        \item \textit{Resolução de Bugs}: Pontos adicionais para quem resolver bugs críticos ou problemas complexos.
+        \item \textit{Criação de Requisitos Claros}: Analistas de requisitos que entregarem documentos detalhados e precisos podem ganhar pontos.
+        \item \textit{Colaboração}: Pontos podem ser atribuídos por revisões de código, colaboração entre equipes ou ajuda a outros membros.
+    \end{itemize}
+    
+    \item \textbf{Eventos e Missões Especiais}: É possível criar "missões" semanais ou mensais dentro do Jira, como a resolução de um certo número de tickets de alta prioridade ou a implementação de uma nova funcionalidade crítica, que concedem pontos extras.
+\end{itemize}
+
+\subsection{Consolidação e Visualização de Resultados no Confluence}
+Os resultados da gamificação, como o progresso individual, as conquistas das equipes e o cumprimento das metas, serão exibidos no \textbf{Confluence} da empresa. Isso garante que todos os envolvidos tenham visibilidade clara dos resultados de maneira atualizada e em tempo real. Algumas ideias para otimizar essa visualização:
+
+\begin{itemize}
+    \item \textbf{Dashboards Personalizados}:
+    \begin{itemize}
+        \item Utilizando \textit{Confluence Analytics} e \textit{Jira Reporting Integration}, é possível criar painéis de controle (dashboards) que consolidam os dados da gamificação, como a pontuação das equipes e o progresso dos projetos.
+        \item \textit{Gráficos de Progresso}: Utilize gráficos e relatórios dinâmicos para mostrar o desempenho de cada equipe em relação às metas definidas.
+        \item \textit{Rankings e Competição Saudável}: Exiba rankings que mostrem a posição de cada membro da equipe em termos de pontuação acumulada, incentivando uma competição saudável.
+    \end{itemize}
+    
+    \item \textbf{Relatórios Automáticos}:
+    \begin{itemize}
+        \item Configure o Confluence para gerar relatórios automáticos semanais ou mensais sobre o progresso da gamificação. Esses relatórios podem incluir o número de pontos acumulados, conquistas desbloqueadas e as áreas de melhoria.
+    \end{itemize}
+    
+    \item \textbf{Espaço Colaborativo para Feedback}:
+    \begin{itemize}
+        \item O Confluence também pode servir como um espaço para feedback contínuo. As equipes podem deixar comentários e sugestões sobre o andamento da gamificação, permitindo ajustes e melhorias no processo.
+        \item \textit{Reconhecimento Público}: O Confluence pode ser usado para destacar as conquistas de equipes e indivíduos, criando uma cultura de reconhecimento público dentro da organização.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Benefícios da Integração Jira-Confluence}
+A combinação dessas ferramentas oferece várias vantagens:
+\begin{itemize}
+    \item \textbf{Automatização}: A gamificação é incorporada diretamente nas ferramentas de trabalho, eliminando a necessidade de gerenciá-la manualmente.
+    \item \textbf{Transparência}: Todos os envolvidos têm acesso aos resultados e ao progresso de forma clara e transparente, promovendo accountability.
+    \item \textbf{Feedback em Tempo Real}: As equipes podem ver seu progresso e desempenho em tempo real, o que facilita ajustes rápidos no trabalho e na estratégia de gamificação.
+    \item \textbf{Engajamento Aumentado}: A integração com o Jira e o Confluence torna a gamificação parte integrante do fluxo de trabalho, motivando os participantes a atingir metas de maneira contínua.
+\end{itemize}
+
+\subsection{Estratégias de Recompensa}
+Além de pontuação e progresso, será adicionado recompensas e incentivos que tornem a gamificação mais atraente para os envolvidos:
+\begin{itemize}
+    \item \textbf{Badges e Conquistas Visíveis}: No Confluence, os profissionais podem exibir badges ou conquistas específicas em seus perfis, destacando suas realizações para toda a empresa.
+    \item \textbf{Reconhecimento de Conquistas}: No final de cada ciclo (mensal ou trimestral), os melhores desempenhos podem ser reconhecidos em reuniões de equipe ou no painel de Confluence, com menções especiais ou prêmios internos (como dias de folga ou recompensas simbólicas).
+\end{itemize}
+
+\subsection{Avaliação e Ajuste Contínuo}
+A implementação da gamificação será monitorada regularmente. Caso os resultados não estejam alinhados com as expectativas iniciais, ajustes poderão ser feitos nos sistemas de pontuação, regras e visualização de dados. Isso garantirá que a gamificação continue sendo eficaz e relevante para as equipes e para os objetivos da empresa.
+
+\section{Plano de Implantação de Gamificação}
+O Plano de Implantação da gamificação tem como objetivo garantir que o sistema gamificado seja implementado de maneira organizada, alinhado às necessidades e metas da organização. O processo será dividido nas fases:
+\subsection{Fase 1: Planejamento}
+Nesta fase inicial, serão realizadas as atividades de análise, planejamento e design da gamificação. Para compreender os processos atuais, definir as da metas da gamificação e preparar a implementação.
+\begin{itemize}
+    \item \textbf{Análise do Processo Atual}: Revisar os processos operacionais da fábrica de software para identificar áreas em que a gamificação pode melhorar o desempenho e o engajamento.
+    \item \textbf{Definição dos Objetivos de Gamificação}: Definir os objetivos da gamificação, como aumento da produtividade, engajamento da equipe, ou melhoria na qualidade dos entregáveis.
+    \item \textbf{Seleção de Ferramentas}: Escolher os plugins e ferramentas necessárias para implementar a gamificação no Jira, como plugins de pontuação e relatórios automatizados.
+    \item \textbf{Planejamento da Pontuação e Recompensas}: Definir como será o sistema de pontuação, que atividades serão recompensadas e como as recompensas serão distribuídas.
+    \item \textbf{Mapeamento dos Perfis de Usuários}: Identificar e mapear os diferentes perfis que participarão da gamificação, como desenvolvedores, gerentes de projeto, e analistas.
+\end{itemize}
+
+\subsection{Fase 2: Configuração e Desenvolvimento}
+Nesta fase, a infraestrutura tecnológica será configurada e preparada para suportar o sistema de gamificação.
+\begin{itemize}
+    \item \textbf{Configuração dos Plugins no Jira}: Instalar e configurar os plugins necessários no Jira para atribuição de pontos, rastreamento de progresso, e relatórios automáticos.
+    \item \textbf{Integração com o Confluence}: Configurar a integração com o Confluence para exibir os resultados e rankings das equipes em tempo real.
+    \item \textbf{Desenvolvimento de Dashboards e Relatórios}: Criar dashboards e relatórios personalizados para o acompanhamento de métricas e KPIs da gamificação.
+    \item \textbf{Criação de Perfis de Usuários e Níveis}: Definir os perfis de usuário e configurar o sistema de níveis e conquistas de acordo com as regras de pontuação estabelecidas.
+\end{itemize}
+
+\subsection{Fase 3: Teste Piloto}
+Antes da implementação completa, será realizado um teste piloto para avaliar o funcionamento da gamificação em uma pequena equipe ou projeto.
+\begin{itemize}
+    \item \textbf{Seleção do Projeto Piloto}: Escolher um projeto específico ou uma equipe pequena para realizar o teste inicial da gamificação.
+    \item \textbf{Treinamento dos Participantes}: Realizar um treinamento com os membros da equipe para garantir que entendam o sistema de gamificação e como ele será integrado ao seu fluxo de trabalho.
+    \item \textbf{Avaliação do Desempenho Piloto}: Monitorar o desempenho da equipe piloto e coletar feedback sobre a experiência com a gamificação.
+    \item \textbf{Ajustes de Sistema e Regras}: Com base no feedback, realizar ajustes no sistema de pontuação, regras e integração com as ferramentas.
+\end{itemize}
+
+\subsection{Fase 4: Implantação Completa}
+Com o sucesso do teste piloto e os ajustes necessários realizados, a gamificação será implementada em toda a empresa.
+\begin{itemize}
+    \item \textbf{Lançamento Oficial da Gamificação}: Implementar o sistema de gamificação em todas as equipes de desenvolvimento e projetos da fábrica de software.
+    \item \textbf{Treinamento Geral}: Realizar treinamentos abrangentes com todas as equipes envolvidas para garantir o entendimento do sistema e o uso correto das ferramentas.
+    \item \textbf{Monitoramento Contínuo}: Acompanhar o progresso das equipes e o impacto da gamificação na produtividade, engajamento e qualidade do trabalho.
+    \item \textbf{Relatórios Mensais}: Produzir relatórios mensais com dados consolidados de desempenho, níveis de engajamento e conquistas das equipes, exibidos no Confluence.
+\end{itemize}
+
+\subsection{Fase 5: Avaliação e Melhoria Contínua}
+Após a implantação completa, a gamificação será avaliada de forma contínua para garantir que esteja atingindo os objetivos e gerando valor para a empresa.
+\begin{itemize}
+    \item \textbf{Coleta de Feedback}: Realizar pesquisas de satisfação e reuniões de feedback com as equipes para identificar pontos de melhoria.
+    \item \textbf{Análise de Indicadores de Desempenho}: Avaliar os indicadores de produtividade, engajamento e qualidade antes e após a gamificação para medir o impacto.
+    \item \textbf{Ajustes Contínuos no Sistema de Pontuação}: Com base na análise de desempenho e feedback das equipes, realizar ajustes contínuos no sistema de pontuação, níveis e recompensas.
+    \item \textbf{Expansão do Sistema de Gamificação}: Caso a gamificação apresente resultados positivos, considerar expandir seu uso para outras áreas da empresa ou adicionar novas funcionalidades e desafios ao sistema.
+\end{itemize}
+
+\section{Plano de Coleta de Indicadores}
+Os indicadores serão coletados através do uso do Jira e haverá duas formas de coleta dos dados:
+
+\begin{enumerate}
+    \item \textbf{Coleta manual}: Refere-se a atividades que dependem da interação humana para serem realizadas, como aquelas que envolvem feedback.
+    \item \textbf{Coleta automatizada}: Indicadores que podem ser extraídos diretamente do Jira. Para esses indicadores, será implementado um sistema de Business Intelligence (B.I.), que permitirá a coleta e avaliação automática dos números gerados.
+\end{enumerate}
+
+Para avaliar a efetividade da gamificação, será necessário realizar uma comparação dos indicadores. Os dados estão sendo coletados desde 2022 e são organizados por contrato e período.
+
+\textbf{Indicadores de Processo:}
+\begin{itemize}
+    \item \textbf{OS em Atraso}: Este indicador mede todas as Ordens de Serviço (OS) que estão atrasadas. Considera-se atrasada uma OS aberta cuja data prevista de entrega é anterior à data atual, ou uma OS fechada cuja data de resolução foi posterior à data prevista de conclusão.
+    \item \textbf{Divergência entre Contagem Estimada e Detalhada superior a 35}: O objetivo deste indicador é verificar a aderência do planejamento inicial com a execução final. No início da OS, é realizada uma contagem estimada de pontos de função, e no final uma contagem detalhada. Se a variação entre elas for superior a 35, essa discrepância será registrada no indicador de divergência.
+    \item \textbf{Erros por Ponto de Função}: Este indicador está relacionado à qualidade do software desenvolvido. Ele mede o número de defeitos por ponto de função. O cálculo é feito dividindo a quantidade de defeitos pela contagem de pontos de função produzidos.
+    \item \textbf{Produtividade x Meta}: Cada profissional da empresa possui uma meta de produtividade em pontos de função, estabelecida com base em sua senioridade e salário. O indicador mede quantos pontos de função devem ser produzidos por funcionário e compara com o que foi efetivamente produzido, conforme as tarefas produtivas fechadas no Jira.
+\end{itemize}
+\textbf{Indicador Pessoal}
+\begin{itemize}
+    \item \textbf{Turn Over:} Medir o percentual de admitidos e desligados em comparação com a quantidade total de colaboradores
+\end{itemize}
+\textbf{Indicador Financeiro}
+\begin{itemize}
+    \item \textbf{Demonstração do Resultado do Exercício (DRE)}: No contexto contábil e financeiro, DRE é um relatório que demonstra o resultado operacional e financeiro da empresa. Ele apresenta as receitas, custos, despesas, lucro ou prejuízo líquido de uma empresa ao longo do exercício fiscal, geralmente de um ano.
+\end{itemize}
+A medição dos indicadores será realizada antes da implementação da gamificação, com o registro dos dados atuais da empresa. A cada trimestre, os indicadores serão revisados e os desvios identificados, possibilitando ajustes na gamificação para garantir seu alinhamento aos objetivos da organização. Ao término do processo, uma nova coleta de dados será feita para comparar os resultados e avaliar se a gamificação atingiu os resultados esperados, permitindo uma análise clara do impacto das intervenções realizadas.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/Painel_Indicadores.png}
+    \caption{Exemplo de Painel de Indicadores de Processo}
+    \label{fig:painelIndiProc}
+\end{figure}
+

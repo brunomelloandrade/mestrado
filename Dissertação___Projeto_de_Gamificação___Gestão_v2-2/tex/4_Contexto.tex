@@ -1,0 +1,95 @@
+Fábricas de software são estruturas organizacionais dedicadas ao desenvolvimento de software sob demanda. Podem existir como empresas independentes ou como diretorias, setores e unidades internas de uma organização. Essas estruturas utilizam um conjunto sistematizado de recursos, processos e metodologias para produzir soluções de software de maneira padronizada e previsível. Nesse contexto, um cliente — interno ou externo — solicita o desenvolvimento de um sistema customizado conforme suas necessidades específicas \cite{portaria_sgd_me_5651_2022}. Para entregar o software com sucesso, essas empresas seguem processos específicos que garantem a qualidade e o cumprimento dos requisitos do cliente \cite{brambilla2008softwarefactories}. A seguir os detalhes do contexto organização da empresa e os processos que regem o desenvolvimento de software.
+
+\section{Empresa}
+A Engesoftware atua há mais de 30 anos no mercado de desenvolvimento de software sob demanda, com foco em órgãos públicos das esferas federal, estadual e municipal. A empresa possui a certificação CMMI (\textit{Capability Maturity Model Integration}) nível 5, o que atesta a maturidade e a otimização contínua de seus processos de desenvolvimento. A organização estabelece como diretriz a transformação digital de grandes instituições por meio de soluções tecnológicas integras.
+
+\subsection{Estrutura Organizacional}
+A sede da empresa localiza-se em Brasília, com operações em Fortaleza e no Rio Grande do Sul. O quadro funcional é composto por mais de 450 colaboradores, distribuídos em oito contratos ativos. A estrutura hierárquica é formada pela presidência e pelas diretorias Administrativo-Financeira, de Recursos Humanos, Comercial e Operacional. A diretoria operacional coordena os gerentes de operação regionais e os gerentes de contrato, que atuam como prepostos e responsáveis pela equipe técnica. A figura \ref{fig:hierarquia} apresenta a estrutura organizacional da empresa.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{img/Hirarquia.png}
+    \caption{Hierarquia Macro da Empresa}
+    \label{fig:hierarquia}
+\end{figure}
+
+Cada contrato abrange projetos, manutenções e evolutivas. As equipes são dimensionadas conforme a complexidade do escopo, integrando perfis como: Líder de Projeto (acompanhamento e remoção de impedimentos), Analista de Requisitos (especificação e priorização), Desenvolvedor (implementação técnica), Arquiteto de Software (definição de tecnologias e componentes) e Analista de Teste (validação da entrega).
+
+O objeto de estudo compreende o grupo de gerentes de projeto, gestores de contratos e prepostos. Este perfil profissional é responsável pela interface entre a organização e o cliente, abrangendo a gestão administrativa e operacional, a remoção de impedimentos e a comunicação com a alta gestão. Estes profissionais asseguram que o desenvolvimento atenda aos padrões de qualidade exigidos pelo CMMI nível 5. A escolha deste público reside na premissa de que o engajamento do nível gerencial influencia a motivação das equipes subordinadas, resultando no incremento da produtividade coletiva.
+
+\section{Processo}
+O processo corresponde ao modelo operacional utilizado pela empresa durante o período 
+deste estudo. É fundamentado em práticas de mercado — como ITIL\cite{GerenciamentoServicosITILv4}, PMBOK\cite{PMBOK7th}, Scrum\cite{ScrumGuide}, BPM \cite{BPMCBOK4th} e CMMI-DEV\cite{CMMIInstitute} — e foi customizado a partir desses modelos padrões e aplicado conforme o contexto do projeto, de modo a atender às características, demandas e restrições específicas da organização. Assim, o Processo de Operação da Fábrica de Software representa uma adaptação contextualizada dessas referências, estruturada para organizar e padronizar  as atividades para desenvolver software.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.99\linewidth]{img/Processo_FSW.png}
+    \caption{Processo de Fábrica de Software}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{Processos primários de Fábrica de Software}
+Processos que sustem a operação da fábrica de software, independente do modelo de desenvolvimento de software utilizado pelo time, são procedimentos, atividades genéricas de desenvolvimento para atender as diferentes equipes dentro da empresa.
+\\
+\textbf{A fase 2.1 - Realizar atendimento inicial} é contínua e sua realização ocorre na ocasião da solicitação de uma nova demanda pelo Cliente. Esta fase não está no escopo de um projeto e pode ser realizada de forma assíncrona pois seu gatilho de execução é a chegada de uma demanda/ordem de serviços. Recursos são alocados nos times de trabalho e ao receberem comunicação do cliente ou de alguma área interna da empresa (área comercial, por exemplo), devem executar os tramites iniciais. Todas as demandas/ordens de serviço devem ser registradas na ferramenta de gestão do trabalho para que sigam no fluxo.
+\\
+\textbf{A fase  2.2 - Planejar demanda e/ou projeto} poderá ser planejadas e executas em Sprints (Gestão Ágil)  “time-boxed”  ou a cada demanda ou conjunto de demandas específicas com prazo definido para a entrega. O número de sprints pode variar, dependendo do contrato ou do planejamento do trabalho a ser realizado, e poderá inclusive não ter um fim pré-determinado. Esta fase pode ser executadas, por exemplo, a cada Ordem de Serviço de Planejamento onde é necessária a realização do Planejamento ou de toda a Ordem de Serviço ou de seus pacotes de entrega que compõem a Ordem de Serviço.
+\\
+\textbf{A fase 2.3 - Executar demanda e/ou projeto} poderá ser planejadas e executas em Sprints (Gestão Ágil)  “time-boxed”  ou a cada demanda ou conjunto de demandas específicas com prazo definido para a entrega. Esta fase ocorre a cada ciclo de entrega planejada pela equipe e/ou cliente que poderá ser produto do desdobramento de uma fase de Planejamento ou de uma abertura de Ordem de Serviço específica de Execução.
+\\
+\textbf{A fase 2.4 - Realizar entrega} cada demanda ou conjunto de demandas específicas possui um prazo definido para a entrega, seja da Ordem de Serviço completa ou dos pacotes de trabalho que a compõem, referentes à Fase de Planejamento e/ou à Fase de Execução.
+
+\subsubsection{Processos de suporte da Fábrica de Software} 
+Processos concomitantes são aqueles que dão apoio aos processos de desenvolvimento da organização e podem ser executados paralelamente a este processo, podendo atravessar várias fases do clico de vida do projeto.
+\\
+\textbf{2.5 - Gerir mudança:} Em caso de necessidade de mudança deverá seguir os passos: primeiro haverá o registro de solicitação de mudança, será feita uma análise de impacto e será enviado para a aprovação. Caso a mudança seja aceita, será implementada.
+\\
+\textbf{2.6 - Monitorar e controlar:} Nessa fase serão acompanhados e monitorados diversos fatores dentro do projeto, como: Indicadores de Progresso do Projeto; Planilha de Riscos; Marcos; Registros do andamento das tarefas; Acompanhamento da equipe e do cliente. Caso apresente desvios, aplicar ações corretivas, afim de ajustá-los (quinzenalmente). Por fim, elaborar um relatório de acompanhamento do projeto e realizar a retrospectiva.
+
+\subsection{Produtividade}
+
+Para o acompanhamento da produtividade da equipe é definida uma meta de produção por profissional em Pontos de Função para o acompanhamento individual  e avaliação de custo e beneficio. A meta  avalia se a produção do profissional é suficiente para cobrir o custo total dos seus proventos mensais (salário, adicionais, horas extras, entre outros) e gerar lucro para a empresa.
+
+Para avaliar se o profissional contratado está sendo rentável para a empresa, a fórmula de cálculo considera todos os proventos recebidos pelo profissional no mês e o valor do Ponto de Função do projeto ao qual ele está alocado. Abaixo, detalho a fórmula e as variáveis usadas:
+
+\begin{itemize}
+   \item Proventos mensais < R 4.000,00: Fator = 4
+	\item Proventos mensais < R 8.000,00: Fator = 3,7
+	\item Proventos mensais >= R 8.000,00: Fator = 3,3
+\end{itemize}
+Passo a Passo para o cálculo da meta:
+\begin{enumerate}
+    \item Somar Todos os Proventos: Calcule o total dos proventos mensais do profissional, incluindo salário base, variáveis, horas extras, sobreaviso e periculosidade.
+    \item Aplicar a Participação no Projeto: Multiplique a soma total dos proventos pela porcentagem de participação do profissional no projeto específico.
+    \item Dividir pelo Valor do Ponto de Função: Divida o valor obtido acima pelo valor do Ponto de Função do projeto.
+    \item Aplicar o Fator: Multiplique o valor pela fração do fator aplicável (4, 3,7 ou 3,3), conforme o total dos proventos.
+\end{enumerate}
+Essa fórmula visa a produção do profissional gerando retorno suficiente para cobrir os custos de sua remuneração e oferecer margem de lucro para a empresa.
+Por fim, a empresa possui a cultura de metas e bônus. São definidas metas de faturamento do inicio do ano por contrato e ajustadas conforme a evolução do contrato. E no final do ano é apurado e se a meta for cumprida o bônus é distribuído para a equipe de gestão.
+
+\subsection{Infraestrutura Tecnológica e Ferramentas de Gestão}
+A gestão das atividades é feita no ecossistema da Atlassian, composto pelo Jira para o controle operacional e pelo Confluence para a centralização da documentação técnica e funcional. A consolidação e visualização das métricas geradas no Jira ocorrem por meio do Power BI, que provê painéis de indicadores para a alta gestão e para o acompanhamento dos níveis de serviço (SLAs).
+
+A estrutura do projeto é segmentada na ferramenta através de registros de chamados (tickets), que abrangem as fases de planejamento, execução, controle de tarefas (requisitos, arquitetura, gestão e teste) e controle de defeitos. Em diversos contextos contratuais, o cliente opta pela utilização de ferramentas próprias de gestão; contudo, a equipe técnica da Engesoftware mantém o uso do Jira interno para assegurar o controle de processos exigido pela organização. Esta duplicidade de registros estabelece um desafio de engajamento para os gestores, que devem garantir a fidedignidade dos dados em ambas as plataformas para permitir o monitoramento preciso da produtividade e da qualidade.
+
+A instância do Jira utilizada é a versão 7.10.2 (2018), operada em servidor local (on-premise). Esta configuração permite alto grau de customização de fluxos e campos conforme as necessidades específicas da empresa, embora apresente limitações quanto à atualização de plugins nativos e integração com versões mais recentes de extensões de terceiros. Tal cenário de restrição tecnológica em uma versão legada reforça a oportunidade para o desenvolvimento de soluções customizadas de gamificação que operem de forma integrada aos dados existentes, sem a dependência exclusiva de recursos nativos da plataforma.
+
+\section{Mercado}
+Atualmente a principal forma de desenvolver novos sistemas para empresas e governo público é através da contratação de fábricas de softwares \cite{GovBrDiretrizesTIC}, ou seja, terceirizar o departamento de tecnologia ou ao menos um pedaço dele. Terceirizar o desenvolvimento de software para o governo e empresas é uma forma econômica para evoluir e construir sistemas digitais para modernizar setores, departamentos e empresas.  Em muitas dessas contratações o ganhador para desenvolver software (fábrica de software) são escolhidos através do menor preço é nesse quesito que existe um desafio.
+
+Empresas de desenvolvimento de software enfrentam o desafio de criar sistemas cada vez mais complexos, seguindo processos de Engenharia de Software para garantir a qualidade, a aderência ao escopo definido, o cumprimento de prazos e a eficiência nos custos. Além disso, é necessário manter seus profissionais motivados e engajados, com o salário compatível com o mercado, mesmo diante de contratações entre fábrica de software e governo/empresa pelo menor preço. Nesse cenário, surgem novas abordagens e soluções, muitas vezes distintas dos métodos convencionais, para enfrentar tais desafios e garantir a competitividade no mercado.
+Neste contexto, considera-se uma fábrica de software com experiência consolidada no mercado, cujo principal foco é o desenvolvimento de sistemas sob demanda para clientes públicos e privados, mantendo contratos ativos e operando conforme as necessidades das organizações que atende.
+
+\section{Considerações}
+O contexto organizacional da Engesoftware apresenta uma estrutura de alta maturidade, fundamentada em processose métricas de produtividade atreladas a resultados financeiros. A coexistência de modelos como CMMI nível 5 e metodologias ágeis exige do corpo gerencial uma dedicação contínua ao controle de dados e à fidedignidade dos registros no ecossistema Jira. No entanto, a duplicidade de lançamentos e as restrições tecnológicas de uma versão legada da ferramenta de gestão estabelecem barreiras ao engajamento espontâneo dos gestores.
+
+As metas de produção e as políticas de bônus vigentes focam em resultados quantitativos, mas a manutenção da motivação em processos constitui um desafio para a retenção de talentos e para a eficiência operacional. A análise deste cenário indica que há oportunidade para a introdução de mecanismos que alterem a percepção das atividades administrativas, transformando a conformidade de processos em uma experiência interativa.
+
+Dessa forma, os problemas identificados neste capítulo — como a sobrecarga de registros, seguir o processo definido e a necessidade de monitoramento em tempo real — fundamentam a necessidade de uma solução gamificada. Esta intervenção visa alinhar os objetivos estratégicos da empresa ao engajamento dos gerentes de contrato, preparando o terreno para a apresentação da proposta prática a seguir.
+
+
+
+
+
+
+

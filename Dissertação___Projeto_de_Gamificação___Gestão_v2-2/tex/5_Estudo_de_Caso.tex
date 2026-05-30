@@ -1,0 +1,360 @@
+Este capítulo detalha o desenvolvimento e a aplicação da solução gamificada, denominada Enge Game, no ambiente operacional da Engesoftware. A partir das lacunas identificadas na literatura e nas evidências de que a gamificação produz resultados positivos em contextos similares, implementou-se uma estratégia focada na liderança dos projetos de software. A intervenção utiliza as ferramentas de gestão já adotadas pela organização para avaliar como o uso de mecânicas de jogo no nível gerencial impacta o engajamento e a produtividade.
+%revisar falar de octalasys
+\section{Processo de Implementação} 
+Para estruturar a gamificação, as etapas foram organizadas conforme o fluxo  representado na Figura \ref{fig:processo_engegame}. 
+Este processo garante que a solução não seja baseada apenas em elementos lúdicos, mas em um design estratégico e motivacional alinhado aos objetivos da fábrica de software.
+\begin{enumerate} 
+    \item \textbf{Identificação do perfil motivacional:} Análise das características e necessidades do público-alvo. \item \textbf{Mapeamento de \textit{Core Drivers} e Técnicas:} Seleção das mecânicas baseadas no framework Octalysis. 
+    \item \textbf{Implementação das Técnicas:} Configuração das regras e integração com o ecossistema Jira/Confluence. 
+    \item \textbf{Coleta de Dados:} Registro de métricas quantitativas e aplicação de questionários qualitativos (OMI). 
+    \item \textbf{Análise dos resultados:} Avaliação do impacto no engajamento e produtividade.
+\end{enumerate}
+
+\section{Identificação do Perfil Motivacional do Público-Alvo}
+A definição do público-alvo deste estudo — composto por gerentes de projeto, gestores de contrato e lideres — fundamenta-se nos achados da Revisão Sistemática da Literatura (RSL) realizada. A análise da questão de pesquisa Q1 revelou que, embora a gamificação seja explorada em fases técnicas como Desenvolvimento (via CI/CD) e Testes (transformando a busca por falhas em tarefas motivadoras), há oportunidades na área de Gestão de Projetos e Processos Ágeis.
+
+Estudos como o de \cite{de_paula_porto_improving_2019} demonstram que a gamificação é eficaz para mitigar a resistência a tarefas burocráticas, como o preenchimento de \textit{timesheets}. Na Engesoftware, observou-se uma correlação com este cenário: a necessidade de assegurar a fidedignidade e a atualização dos dados na ferramenta de gestão é importante para a organização e para a capacidade de tomada de decisão do gestor. Contudo, tal atividade exige um nível de disciplina que é percebido como sobrecarga administrativa.
+
+Diferente de áreas como Engenharia de Requisitos, que foca no engajamento de \textit{stakeholders} externos \cite{kolpondinos_garuso_2020}, ou UX, voltada à concepção do produto, o foco na liderança visa atacar o gargalo da gestão operacional. A escolha deste perfil justifica-se pela posição estratégica que o gerente ocupa na fábrica de software; conforme discutido no capítulo anterior, o engajamento deste nível hierárquico atua como um catalisador para a motivação das equipes subordinadas e para os processos de alta maturidade (CMMI 5).
+
+\subsection{Seleção do Público-Alvo}
+
+O grupo selecionado para a intervenção compreende noa profissionais em funções de liderança. O perfil técnico caracteriza-se por formação em áres da computação, com trajetórias majoritariamente da Análise de Requisitos e baixa familiaridade com atividades de programação. No âmbito comportamental, os participantes demonstram aptidão para a integração de equipes, comunicação clara e organização. São profissionais que valorizam a autonomia e a liberdade de atuação, possuindo resiliência para a tomada de decisão em cenários de pressão.
+A análise do cotidiano operacional permitiu mapear os desafios críticos enfrentados por este grupo:
+\begin{itemize}
+    \item \textbf{Escopo e Prazo:} Gerenciamento de alterações de escopo e garantia de entregas de curto prazo com qualidade técnica.
+    \item \textbf{Alocação de Recursos:} Administração de equipes com diferentes níveis de habilidade.
+    \item \textbf{Engajamento da Equipe:} Manutenção da motivação do time técnico para evitar o desgaste excessivo.
+    \item \textbf{Fomento de Demandas:} Identificação de oportunidades para ampliar a execução e o consumo dos contratos.
+    \item \textbf{Gestão de Custos e Receita:} Equilíbrio entre as expectativas do cliente e a rentabilidade financeira para a organização.
+\end{itemize}
+
+\subsection{Perfil Motivacional}
+
+Após a definição do público e de seus desafios, a etapa seguinte consistiu na identificação das inclinações motivacionais dos participantes através do \textit{Intrinsic Motivation Inventory} (IMI). Este instrumento, fundamentado na Teoria da Autodeterminação (SDT), é eficaz para medir a experiência subjetiva em relação a uma atividade específica, permitindo identificar os fatores que motivam o indivíduo intrinsecamente \cite{IMI_SDT}.
+
+Conforme Ramos et al. \cite{gervasi_process_2024}, a identificação do perfil motivacional é um passo essencial para o design de projetos de gamificação personalizados. Embora o processo proposto pelos autores sugira uma abordagem tripartida — envolvendo avaliação por juízes, dinâmica de jogos e o questionário IMI —, este estudo optou pela aplicação exclusiva do inventário IMI.
+
+O diagnóstico obtido pelo IMI atua como insumo para o design da gamificação, de modo que as mecânicas selecionadas no framework Octalysis estimulem os motivadores intrínsecos e mitiguem a percepção de sobrecarga administrativa associada aos processos de gestão.
+
+\subsubsection{Intrinsic Motivation Inventory}
+tPara identificar o perfil motivacional e posterior mapear os cores-drivers foi elaborado um questionário com 27 perguntas dividas em 7 subescalas do IMI as questões estão disponíveis no apendice \ref{ap:imi}. 
+O questionário foi disponibilizado para a equipe de gestão via Google Forms e ficou disponível durante 7 dias.
+Foram obtidas doze respostas (n =12) da equipe de gestão da fábrica de software o que corresponde aproximadante 24,49\% de adesão da pesquisa. 
+
+Com o resultado foi cálculado o Alpha Cronbach é o resultado foi 0,7511, ou seja, os resultados podem ser utilizados.
+
+
+
+\section{Indicadores Motivacionais e Produtividade}
+Para avaliar se aplicação da gamificação resultaram em melhorias. Será usado o método Goal Question Metric (GQM), uma abordagem estruturada para definir e interpretar métricas de software. O GQM é baseado em metas específicas e segue um modelo hierárquico para conectar objetivos, perguntas-chave e métricas, garantindo que as medições estejam alinhadas com os resultados esperados \cite{Basili2010}.
+Os indicadores definidos para analisar a gamificação foram os indicadores de motivação e produtividade.
+A motivação e a produtividade são conceitos interligados e desempenham papéis no desempenho profissional. A motivação atua como o impulso interno ou externo que leva uma pessoa a agir. A produtividade reflete a capacidade de transformar essas ações em resultados concretos de maneira eficiente.\cite{herranz_gamification_2019}
+
+\begin{figure}[h]
+    \centering 
+    \includegraphics[width=1.1\linewidth]{img/GQM.png}
+    \caption{GQM - Fonte: \cite{vanSolingen1999}}
+    \label{fig:GQM} 
+\end{figure}
+
+\subsection{Objetivo}
+Estrutura para especificar o objetivo da medição:
+\subsubsection{Produtividade}
+\begin{itemize}
+    \item \textbf{Analisar:} Gamificação.
+    \item \textbf{Para o propósito de:} Avaliar.
+    \item \textbf{Com respeito a:} Impacto na produtividade no gestores.
+    \item \textbf{Do ponto de vista:} Diretor.
+    \item \textbf{No Contexto:} Fábrica de Software
+\end{itemize}
+\subsubsection{Motivação}
+\begin{itemize}
+    \item \textbf{Analisar:} Gamificação.
+    \item \textbf{Para o propósito de:} Avaliar.
+    \item \textbf{Com respeito a:} Impacto na motivação nos gestores.
+    \item \textbf{Do ponto de vista:} Diretor.
+    \item \textbf{No Contexto:} Fábrica de Software.
+\end{itemize}
+Produtividade e motivação serão os dois objetivos para avaliar o impacto da aplicação de gamificação no contexto de fábrica de software. Após a coleta dos dados será analisado o equilibro da produtividade e motivação. Considerações importantes:
+\begin{itemize}
+    \item Não se deve alcançar produtividade às custas de baixa motivação da equipe, pois isso pode comprometer a sustentabilidade do trabalho e a retenção dos profissionais.
+    \item Não se deve priorizar motivação sem considerar a produtividade, pois isso comprometeria os resultados esperados e o apoio dos patrocinadores.
+\end{itemize}
+    \subsection{Questões}
+         \subsubsection{Produtividade}
+            \begin{itemize}
+                \item \textbf{Avaliar como a gamificação afeta a quantidade de entregas realizadas pelo time:} As tarefas para concluir um software são divididas na ferramenta de gestão de projeto, geralmente em: Gerência, Arquitetura, Requisitos, UX, Desenvolvimento e Teste. E deverá ser medido quantas tarefas serão concluídas em projetos gamificaados
+                \item \textbf{Avaliar se a gamificação tem diminuição do tempo médio de conclusão das tarefas:} Toda tarefa tem o início e o fim bem definidos, portanto neste indicador deverá ser medido o tempo para concluir determinada tarefa do processo de desenvolvimento. Será descontado o tempo em que tarefa ficou paralisada na situação de pendência devido a algum impedimento que permitisse que a tarefa seja feita.
+                \item \textbf{Avaliar como a gamificação afeta na qualidade das entregas realizadas pelo time:} A qualidade das entregas deverá ser medido através da avaliação de número de defeitos gerado por tarefa. 
+            \end{itemize}
+        \subsubsection{Motivação}
+            \begin{itemize}
+                \item \textbf{Avaliar como a gamificação influencia a motivação dos membros da equipe:} Através de questionários deverá ser medido a motivação do time com a aplicação do gamificação.
+                \item \textbf{Avaliar o impacto da gamificação no reconhecimento do profissional perante a empresa e os outros membros do time:} Por meio de feedbacks entre os membros do time deverá ser avaliado se os profissionais envolvidos na gamficação se sentem mais reconhecidas entre os colegas profissionais.
+                \item \textbf{A gamificação afeta o nível de colaboração e comunicação dentro da equipe:} Este indicador deverá ser medido de duas formas através de feedback individual com time e o número de interações na ferramenta de gestão, principalmente nas tarefas de defeitos em que o testador e o desenvolvedor deverá deixar claro o que foi realizado.
+                \item \textbf{O time percebe um aumento de pressão ou estresse devido à gamificação:} Este item será avaliado com base na percepção de estresse da equipe após a aplicação da gamificação, por meio de métricas qualitativas e quantitativas específicas.
+            \end{itemize}
+        \subsection{Métricas}
+            \subsubsection{Produtividade}
+                \begin{itemize}
+                    \item \textbf{Número de tarefas concluídas por um determinado intervalo de tempo:} A quantidade de tarefas fechadas antes e depois da gamificação deverá ser medido e comparado para avaliar os efeitos da gamificação no aspecto de produtividade.
+                    \item \textbf{Tempo médio de conclusão de tarefas (Lead Time):} A data fim menos data de início da tarefa menos o tempo em que tarefa ficou em pendência e o resultado do tempo de cada tarefa, somar todas as tarefas consideradas e dividir pela quantidade de tarefas incluídas  no cálculo para encontrar o tempo médio de cada tarefa. O valor encontrado deverá ser comparado com valor antes da gamificação.
+                    \item \textbf{Taxa de defeitos encontrados por tarefa:} Cáculo que deveerá somar a quantidade de defeitos e dividir pela quantidade de tarefa multiplicar por cem para na quantidade proporcional de defeitos gerados por tarefa. E deverá se comparado antes e depois da gamificação para avaliar se os impactos foram positivos ou negativos.
+                \end{itemize}
+            \subsubsection{Motivação}
+                \begin{itemize}
+                    \item \textbf{Índice de satisfação da equipe medido por pesquisas periódicas:} Através de perguntas bem definidas de forma periódica o time deverá ser avaliado sobre a satisfação em fazer parte do time, do projeto e da empresa.
+                    \item \textbf{Taxa de participação em atividades gamificadas:} É à proporção de profissionais envolvidos no projeto de gamificação que efetivamente participaram das atividades propostas no projeto de gamificação em relação ao número total de participantes do time. 
+                    \item \textbf{Índice de motivação da equipe, medido por feedback:} Em rodadas de feedback para avaliar a si próprio, o colega profissional deverá ser avaliado a motivação.
+                    \item \textbf{Índice de Turned Over no time:} Refere-se a "rotatividade" do profissionais, que é a taxa de substituição de colaboradores em uma empresa.
+                    \item \textbf{Nível de engajamento nas interações e comunicações de equipe:} Os comentários nas tarefas da ferramenta de gestão de projetos deverão ser mensurados para avaliar o nível de interação entre os colegas profissionais do mesmo time.
+                    \item \textbf{Frequência de feedbacks negativos relacionados ao estresse ou pressão excessiva:} Os feedbacks periódicos deverão ser realizados e classificado como bom ou ruim e comparado antes e depois da aplicação da gamificação.
+                \end{itemize}
+Os indicadores deverão ser avaliados antes e depois da aplicação da gamificação e medido para analisar os impactos de forma objetiva.
+\\
+
+
+
+%PROPOSTA
+
+\subsection{Mapeamento das Motivações Básicas com o Perfil Motivacional}
+Após a descrição do perfil motivacional com base na avaliação do juiz é possível realizar um mapeamento das motivações básicas (core drivers) com perfil motivacional.
+\begin{enumerate}
+    \item \textbf{Significado Épico e Chamado (CD1):} Motivação derivada do sentimento de estar envolvido em algo maior que si mesmo. As pessoas se engajam porque acreditam que estão contribuindo para um propósito significativo.
+
+    Os gerentes de projetos são motivados por um propósito maior de seu trabalho, em resolver problemas significativos através do projeto que está gerindo, o que se torna ainda mais evidente quando o contexto é o setor público e os sistemas desenvolvidos impactam a sociedade de forma geral.
+    
+    \item \textbf{Desenvolvimento e Realização (CD2):} Motivação pelo progresso, conquistas e superação de desafios. Está relacionado ao desejo de melhorar habilidades e alcançar metas.
+
+    Os gerentes de projeto na fábrica de software que será aplicada a gamificação são orientados a meta e resultados e gostam de celebrar os desafios superadas, metas batidas e resultado alcançados.
+    
+    \item \textbf{Empoderamento e Feedback (CD3):} Motivação por experimentar, criar e receber feedback constante. Promove a liberdade para inovar e interagir com o sistema de maneira significativa.
+
+    Profissionais com a função de gestão de projetos gostam de resolver problemas de forma criativa e receber o feedback constante do trabalho.
+    
+    \item \textbf{Propriedade e Posse (CD4):} Motivação derivada do senso de propriedade. Quando as pessoas sentem que algo lhes pertence, elas investem mais tempo e esforço em protegê-lo e aprimorá-lo.
+
+    Os gerentes de projetos por atuarem durante muito tempo no mesmo projeto se sentem "dono" do projeto, gostam do sentimento que dominam o projeto que estão liderando
+    
+    \item \textbf{Influência Social e Pertencimento (CD5):} Motivação baseada em conexões sociais, como aceitação, companheirismo e competição saudável. Também inclui a influência de mentores e exemplos a seguir
+
+    Uma das principais funções do gerente de projeto é comunicar, portanto, esses profissionais valorizam a interação social e a colaboração em equipe.
+    
+    \item \textbf{Escassez e Impaciência (CD6):} Motivação gerada pelo desejo de alcançar algo que é raro ou não está imediatamente disponível. A escassez e o tempo limitado despertam urgência.
+
+    Os gestores são profissionais, geralmente, muito ocupados e com agendas bem concorridas. Não se motivam por algo raro ou com escassez, preferem focar em algo mais concreto em que o resultado está mais no alcance.
+    
+    \item \textbf{Imprevisibilidade e Curiosidade (CD7):} Motivação pela surpresa e pelo desconhecido. A curiosidade e o elemento de imprevisibilidade mantêm as pessoas engajadas e interessadas.
+
+    Uma das funções do líder do projeto e mapear os riscos e planejar conforme as características e necessidade do projeto. Gerente de Projetos não gostam de ser surpreendidos ou ainda lidar com algo imprevisível, apesar de muitas vezes ser necessário. 
+    
+    \item \textbf{Perda e Rejeição (CD8):}Motivação para evitar perdas ou consequências negativas. Inclui a aversão ao arrependimento ou a perda de algo valioso.
+
+    Os profissionais da gestão não gostam de perder algo feito ou ainda ter que admitir que tudo que fizeram foi inútil.
+
+\end{enumerate}
+
+Com base nas motivações básicas e análise em conjunta com o perfil motivacional descrito é possível elencar as técnicas de jogo:
+\begin{itemize}
+    \item \textbf{Significado Épico e Chamado (CD1):} 
+        \begin{itemize}
+            \item Narrativa: Criar uma história para que o jogador tenha algum contexto sobre a gamificação.
+        \end{itemize}
+    \item \textbf{Desenvolvimento e Realização (CD2):}
+        \begin{itemize}
+            \item Pontos: Apresentar uma contagem de pontuação do progresso.
+            \item Símbolos de conquistas e realização: Medalhas e personalização especificas conforme conquistas.
+            \item Tabela de Classificação: Conhecidas também como \textit{Ranking} que mostrar a pontuação de cada jogador conforme critérios estabelecidos.
+            \item Barra de Progresso: Permite que o jogador visualizar de forma claro a evolução do jogo em direção o objetivo.
+        \end{itemize}
+    \item \textbf{Empoderamento e Feedback (CD3):}
+        \begin{itemize}
+            \item Feedback instantâneo: Permite o jogador reconhecer imediatamente os resultados do trabalho.
+            \item Controle em tempo real: Quando o jogador tem a possibilidade de controlar em tempo real as ações em direção ao objetivo.
+        \end{itemize}
+    \item \textbf{Propriedade e Posse (CD4):}
+        \begin{itemize}
+            \item Avatar: Quando o jogador cria um personagem de si mesmo.
+        \end{itemize}
+    \item \textbf{Influência Social e Pertencimento (CD5):}
+        \begin{itemize}
+            \item Mentoria: Quando o jogador mais experiente (mentor) orienta um novo jogador nas suas atividades.
+            \item Prateleira de Troféus: Permite o jogador de forma explicita  expressar suas conquistas.
+        \end{itemize}
+    \item \textbf{Perda e Rejeição (CD8):} 
+        \begin{itemize}
+            \item Herança Legítima: Quando a gamificação faz primeiro o usuário acreditar em algo legitimamente pertence ao jogador. E depois faz sentir como o jogador vai ser levado embora se eles não comprometer a ação desejada.
+        \end{itemize}
+\end{itemize}
+O mapeamento de Perfil Motivacional x Motivação Básica x Técnicas  de Jogo será refinada antes de iniciar a gamificação através do questionário de IMI em que os jogadores poderão responder as perguntas motivacionais e avaliar de forma mais concreta e objetiva a motivação do público-alvo.
+
+
+
+    
+
+
+
+A proposta  deste trabalho é desenvolver, implementar, apresentar e avaliar um projeto de gamificação em uma fábrica de software cujo principal cliente é o governo federal. Uma fábrica de software conta com diversos perfis de profissionais, desde a operação até a parte administrativa da empresa. A gamificação será aplicada especificamente na área operacional, focada no perfil de profissional responsável pela gestão de projetos, que pode ser ocupado por diversos cargos, como: Scrum Master, Gerente de Projetos, Preposto, Analista de Requisitos, ou qualquer outro profissional que assuma a função de gestão, conforme definido pela diretoria.
+%revisar cita figura
+O principal desafio do gerente de projetos (ou outro responsável pela gestão) é equilibrar as demandas de escopo, prazo e custo, sem comprometer a qualidade do projeto \cite{PMBOK7th}. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/Restricao_Gerente.png}
+    \caption{Restrições da Gestão de Projeto}
+    \label{fig:restricaoGP}
+\end{figure}
+
+Esse profissional desempenha um papel crucial na comunicação e coordenação, garantindo que o projeto siga conforme o planejado e os objetivos estratégicos da empresa sejam alcançados.
+A gamificação, nesse contexto, busca contribuir para o equilíbrio e a motivação das equipes, empregando mecanismos de jogo para aumentar o engajamento e a eficiência dos gestores na condução dos projetos. Parte-se do pressuposto de que, ao incentivar gestores e líderes, essa motivação tende a propagar-se aos demais membros das equipes, fortalecendo o desempenho coletivo.
+\begin{itemize}
+    \item \textbf{Escopo:} Manter o projeto dentro do planejado, documentado e homologado pelo cliente. O Escopo deverá corresponder ao conjunto de funcionalidades que o cliente definiu para a fábrica de software desenvolver e entregar.
+    \item \textbf{Custo:} Recursos financeiros para pagar as despesas do projeto, folha de pagamento, equipamentos, estrutura e infra-estrutura. o custo deverá evoluir alinhado com o escopo para que não se gaste mais do que o planejado para o determinado escopo.
+    \item \textbf{Prazo:} Tempo necessário para concluir o projeto dentro do escopo e do custo esperados. Seguir o cronograma planejado conforme o escopo definido.
+    \item \textbf{Qualidade:} Dentro do custo e prazo estabelecidos, a qualidade das funcionalidades entregues deverá estar em conformidade com as expectativas do cliente. A qualidade pode ser medida através do \textit{feedback} dos usuários e da quantidade de defeitos registrados
+\end{itemize}
+
+É papel do gerente ou do responsável pela gestão do projeto é manter as restrições, escopo, tempo, custo e qualidade, de forma equilibrada e dentro da expectativa dos envolvidos no processo de desenvolvimento de software.
+
+As atividades do responsável pelo projeto são:
+\begin{itemize}
+    \item \textbf{Realizar e seguir o planejamento do projeto:} O profissional responsável pelo projeto após receber e entender o escopo do projeto, deverá realizar um planejamento macro e refinar o planejamento conforme os detalhes dos requisitos são descobertos e detalhados. Além de realizar o planejamento do projeto o responsável deverá também acompanhar e atualizar o planejamento conforme o a situação atual;
+    \item \textbf{Validar os artefatos gerados pelo time:} Devido os diferentes perfis em um time de desenvolvimento de software, o responsável do projeto deverá se assegurar para os artefatos e código fonte sejam revisados, não necessariamente é preciso ser o gerente de projeto quem vai realizar a revisão dos artefatos mas a revisão do artefato sempre deverá acontecer por uma pessoa diferente que elaborou o artefato ou código fonte;
+    \item \textbf{Apoiar o time:} O gerente de projeto deverá realizar reuniões em grupo e individuais com os integrantes do time para apoiar nas necessidades do time, este apoio tem como objetivo tirar impedimentos e melhorar produtividade individual de cada integrante do time;
+    \item \textbf{Organizar na ferramenta de Gestão (Criar a OS, Kanban, Criar as tarefas):} O líder do projeto, ao receber uma nova demanda do cliente, deve criar a OS no sistema de gestão da empresa, manter as informações atualizadas, configurar o Kanban com as tarefas definidas para cada Sprint e acompanhar o time na atualização das tarefas.
+    \item \textbf{Implementar e acompanhar os eventos importantes do projeto:} O líder do projeto deve atuar como Scrum Master, sendo o guardião do processo e assegurando que as cerimônias e ritos do ágil sejam realizados (Reunião diária, Planejamento da Sprint, Revisão da Sprint e Retrospectiva da Sprint) \cite{ScrumGuide}.
+    \item \textbf{Assegurar para seguir o escopo:} Além de definir e acompanhar o escopo do projeto, o gerente de projeto deverá garantir se o escopo está sendo seguido conforme o planejado, e caso não esteja deverá realizar as devidas ações para o alinhamento do escopo. 
+    \item \textbf{Manter a comunicação com a empresa e o cliente:} A principal função do gerente de projeto é a comunicação e o profissional de gestão \cite{ComunicacaoGerenciamentoProjetos}, geralmente tem três entidades principais de comunicação:
+    \begin{itemize}
+        \item \textbf{A empresa:} O líder de projeto deverá reportar o andamento dos principais pontos do contrato, dos riscos dos projetos e das ações e metas;
+        \item \textbf{O Time:} A comunicação com os profissionais do time de desenvolvimento deverá ser diária com intuito de retirar os impedimentos, acompanhar o andamento das tarefas e acompanhar a sensibilidade do time
+        \item \textbf{O cliente:} O gerente de projeto deverá manter uma comunicação diária com os principais envolvidos da parte do cliente e reunião quinzenal ou conforme a necessidade com o principal envolvido o contrato para realizar um acompanhamento e colher feedbacks do andamento.
+    \end{itemize}
+    \item \textbf{Cuidar da saúde financeira do projeto}: O Gerente de Projetos deve acompanhar a receita gerada pelo contrato, assegurando ser suficiente para cobrir os custos do projeto e atingir as metas definidas pela empresa. Também é responsável por monitorar os custos e realizar cortes, quando necessário, para maximizar a eficiência do contrato.   
+\end{itemize}
+\begin{center}
+\end{center}
+Com base nas definições, atribuições e desafios da equipe de gestão, será proposta uma gamificação onde cada item cumprido resulta em recompensa ao profissional. O foco é o gestor de projetos, pois pesquisas indicam poucos projetos de gamificação voltados para esse perfil. Impactar o líder do projeto aumenta as chances de influenciar todo o time de desenvolvimento.
+
+\section{Etapas de Implementação e Implantação da Gamificação}
+As etapas apresentadas nesta seção descrevem o processo adotado para a implementação e implantação da gamificação no ambiente estudado. Cada etapa foi conduzida de maneira sistemática permitindo a reprodução do processo em contextos semelhantes.
+\subsection{Aplicação do Questionário IMI}
+%revisar - Contar a história da exclusão
+\subsection{Identificação Cores Drives}
+Para cada escala do IMI foi somado e divido pelo número de respostas para chegar uma média por resposta por escala e os resultados foram organizados em ordem decrescente, em que a escala Valor / Utilidade teve a média maior \cite{freitas2024systematic}, conforme apresentado na tabela \ref{tab:escalaimi}.
+
+\begin{table}[h!]
+\begin{tabular}{|l|l|l|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Posição}} & \multicolumn{1}{c|}{\textbf{Escala IMI}}                       & \multicolumn{1}{c|}{\textbf{Média}} \\ \hline
+1                                      & Valor / Utilidade                                              & 4,69                                \\ \hline
+2                                      & Interesse / Prazer                                             & 4,56                                \\ \hline
+3                                      & Competência Percebida, Esforço/Importância e Escolha Percebida & 4,50                                \\ \hline
+4                                      & Relação                                                        & 4,32                                \\ \hline
+5                                      & Pressão/Tensão                                                 & 2,83                                \\ \hline
+\end{tabular}
+\caption{Escala IMI organizados por média}
+\label{tab:escalaimi}
+\end{table}
+
+No estudo de Ramos et al. \cite{gervasi_process_2024}, é possível estabelecer uma relação entre as escalas do IMI e os Core Drives do modelo Octalysis. Com base nessa referência, procedeu-se à organização das médias obtidas para cada escala do IMI e à subsequente identificação dos Core Drives correspondentes. O resultado desse mapeamento é apresentado na Tabela \ref{tab:escalaIMIxCD}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|p{3cm}|p{3cm}|p{1.5cm}|}
+\hline
+\textbf{C.D} & \textbf{Escala IMI} & \textbf{Média} \\ \hline
+1 - Significado Épico \& Chamado & Valor / Utilidade & 4,69 \\ \hline
+3 - Empoderamento da Criatividade \& Feedback & Interesse / Prazer & 4,56 \\ \hline
+2 - Desenvolvimento \& Realização & Competência Percebida, Esforço/Importância e Escolha Percebida & 4,50 \\ \hline
+5 - Influência Social \& Pertencimento & Relação & 4,32 \\ \hline
+6 - Escassez & Pressão/Tensão & 2,83 \\  \hline
+\end{tabular}
+\caption{Escala do IMI x Mapeamento C.D}
+\label{tab:escalaIMIxCD}
+\end{table}
+Diante das limitações de tempo do estudo e da complexidade das ferramentas adotadas na gamificação, foram selecionadas dez técnicas para a implementação inicial. A distribuição dessas técnicas considerou os Core Drives associados às escalas do IMI com maiores médias, entendidos como os de maior influência na motivação dos profissionais. Assim, as técnicas de jogo foram alocadas proporcionalmente a esses Core Drives, conforme apresentado na Tabela \ref{tab:quantTecnicasCD}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|p{7cm}|p{3cm}|}
+\hline
+\textbf{C.D} & \textbf{Quantidade de Técnicas} \\ \hline
+1 - Significado Épico \& Chamado & 4 \\ \hline
+3 - Empoderamento da Criatividade \& Feedback & 3 \\ \hline
+2 - Desenvolvimento \& Realização & 2 \\ \hline
+5 - Influência Social \& Pertencimento & 1 \\ \hline
+6 - Escassez & 0 \\ \hline
+\end{tabular}
+\caption{CD X Quantidade de Técnicas por Core Drive}
+\label{tab:quantTecnicasCD}
+\end{table}
+Ao final do processo, as dez técnicas foram implementadas com sucesso. Foram aplicadas quatro técnicas relacionadas ao Core Drive Significado Épico e Chamado, enquanto nenhuma técnica foi atribuída ao Core Drive Escassez.
+\subsection{Técnicas do Jogo}
+A seleção das dez técnicas de gamificação considerou os seguintes aspectos. 
+\begin{itemize}
+    \item Primeiramente, avaliou-se o perfil da equipe de gestão, composta por profissionais entre 35 e 50 anos, sem experiência prévia ou familiaridade com jogos ou elementos gamificados. Buscou-se, portanto, adotar técnicas que não transmitissem uma sensação de infantilização, mas que agregassem valor real às atividades e apresentassem impacto mensurável nos resultados.
+    \item Outro fator foram as limitações das ferramentas disponíveis na organização, restritas ao Jira e ao Confluence em versões de 2018, executadas em ambiente \textit{server} e sem atualizações. Dessa forma, as técnicas foram distribuídas entre essas duas plataformas. 
+\end{itemize}
+As técnicas selecionadas foram distribuídas entre as ferramentas disponíveis na organização de acordo com suas características e capacidades de suporte à gamificação. Dessa forma:
+\begin{itemize}
+    \item No Jira — ferramenta de gestão de projetos utilizada pela equipe — foram implementadas técnicas de natureza predominantemente quantitativa, como acompanhamento da quantidade de tarefas concluídas, evolução do backlog, situação da sprint e categorização das tarefas.
+    \item No Confluence foram aplicadas técnicas voltadas aos aspectos subjetivos e motivacionais, incluindo mural de reconhecimento, missão especial, regras do jogo e registro de conquistas.
+\end{itemize}
+A seguir são apresentadas as implementações organizadas por Core Drive, conforme a quantidade previamente definida.
+\begin{enumerate}
+    \item Significado Épico e Chamado
+        \begin{itemize}
+            \item Narrativa: Criado uma história para o projeto dentro do Dashboard Jira através do uso do HTML.
+            \item Almoço Grátis: Reconhecimento espontâneo e inesperado por ações positiva. Implementado no Confluence um Mural de Reconhecimento e definido as regras para reconhecer o profissional.
+            \item Elitismo: Destaca as contribuições e resultados. Implementando uma visão de quem fechou mais tarefa no Jira.
+            \item Herói da Humanidade: Destaca qual profissional teve mais reconhecimento. Criado no Confluence a Tabela no com a quantidade de reconhecimentos recebidos por cada profissional através no Mural de Reconhecimento.
+        \end{itemize}
+    \item Empoderamento da Criatividade e Feedback
+        \begin{itemize}
+            \item Céu de Brigadeiro: Demosntrar ao jogador transparência e bom andamento do projeto. Criado no jira o consolidado de todas as Sprints e agrupadas por situação.
+            \item Feedback Imediato: O objetivo é fornecer resposta rápidas e continuas sobre o desempenho. Para a implementação desta técnica foi criado um Mural de Reconhecimento no Confluence, comentários no Jira na conclusão da tarefa e apresentação do progresso da Sprint e Backlog do projeto
+            \item Controle em Tempo real: Essa técnica foi implementa com a apresentação de forma clara o status do projeto por funcionalidade. Adicionado no dashboard do Jira uma visão gráfica dos status do backlog do projeto.
+        \end{itemize}
+    \item Desenvolvimento e Realização
+        \begin{itemize}
+            \item Conquista: Reconhece marcos específicos, habilidades ou contribuições através de selos visuais. Criado no Confluence uma página com as conquistas possíveis dentro da organização. Metas financeira, zera glosa, pesquisa satisficação do cliente e tempo de empresa.
+            \item Barra de Progresso: Uma representação visual do avanço em direção a uma meta, mostrando o quanto já foi feito e o quanto falta. Adicionado no Dashboard do Jira o Status da Sprint em forma de progresso e apresenta o percentual concluído.
+        \end{itemize}
+    \item Influência Social e Pertencimento
+    \begin{itemize}
+        \item Missão especial: São desafios estratégicos e de alto impacto definidos pela liderança, que transcendem o cotidiano e exigem expertise e visão.  Implementado via Confluence e foi criado no um conjunto de missões especiais. Para ações fora do cotidiano do profissional que incluem sugerir uma melhoria de processo, propor a criação de um manual ou até mesmo sugerir um evolução no sistema de gestão de projeto – ALM (jira)
+    \end{itemize}
+\end{enumerate}
+Todas as técnicas aplicadas no sistema gamificado foram estruturadas de modo a se complementar, estabelecendo uma integração coerente entre seus elementos, conforme detalhado nas regras do jogo.
+\subsection{Regras Do Jogo}
+As regras da gamificação foram definidas com o foco principal em aumentar motivação e engajamento para avaliar o aumento da produtividade da equipe, promovendo um acompanhamento mais eficiente e alinhado aos processos já estabelecidos na fábrica de software através do aumento do engajamento e motivação dos jogadores.
+Os jogadores são os profissionais da gestão de projetos da fábrica de Software. Seja Scrum Master, Gerente de Projetos, Preposto, Analista de Requisitos ou qualquer outro(a) líder que assuma a função de gestão. Todos os jogadores serão pontuados e colocados no ranking jogo através da avaliação realizadas da seguinte forma:
+\begin{enumerate}
+   \item Quizenal:
+   \begin{itemize}
+     \item Sprints Concluídas: Mantenha 80\% ou mais das Sprints na situação "Faturado". (+1 ponto).
+     \item Backlog em Dia: Mantenha 60\% ou mais do backlog da Sprint concluído. (+1 ponto).
+     \item Equipe Sincronizada com a Meta: Garanta que as tarefas da Sprint atinjam a meta de produtividade de cada profissional. (+1 ponto por profissional).
+     \item Qualidade desde o Início: Tenha no máximo 10 de itens do tipo "erro". (+1 ponto).
+   \end{itemize}
+   \item Mensal
+   \begin{itemize}
+       \item Reconhecimentos no Mural: Obtenha 3 ou mais reconhecimentos espontâneos. (+1 ponto base, +1 por extra).
+       \item Missões Especiais: Conclua pelo menos uma Missão Especial no mês. (+1 ponto).
+       \item Conquistas Condecoradas: Obtenha uma nova Conquista (Distintivo) no mês. (+1 ponto por conquista).
+   \end{itemize}
+\end{enumerate}
+A gamificação finaliza a cada seis meses e os jogadores serão premiados conforme o número de participantes, ou seja, o primeiro lugar recebe o total de folga correspondente ao número de participantes, o segundo lugar receberá o total de folga menos um e assim sucessivamente.
+
+\section{Objetivos Negociais}
+Além dos objetivos do trabalho definidos no início deste estudo existem também os objetivos implícitos ou  negociais que servem para orientação para a gamificação sob a ótica da empresa sobre a gamificação.
+\begin{enumerate}
+    \item Aumentar a motivação da equipe de desenvolvimento de software, promovendo um ambiente de trabalho mais dinâmico e produtivo.
+    \item Incentivar os profissionais a serem mais eficientes por meio de uma competição saudável e construtiva.
+    \item Engajar os gestores de projetos para que se tornem guardiões dos processos, garantindo que todos os profissionais sob sua responsabilidade sigam as diretrizes de engenharia de software da empresa.
+    \item Maximizar o Retorno sobre o Investimento (ROI), aumentando o lucro da empresa por meio da melhoria na produtividade e na adesão aos processos.
+\end{enumerate}
+
+
+

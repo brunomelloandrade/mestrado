@@ -1,0 +1,312 @@
+\label{ap:protocolo_rsl}
+
+\subsection{Protocolo da Revisão Sistemática}
+O protocolo de Kitchenham foi utilizado com a ferramenta Parsifal e a string de busca \textbf{Gamification AND "Software Engineering"} para identificar estudos específicos sobre a aplicação da gamificação na Engenharia de Software, aplicada nas seguintes bases de dados:
+\begin{itemize}
+    \item \textbf{ACM Digital Library} - \url{http://portal.acm.org}
+    \item \textbf{IEEE Xplore Digital Library} - \url{http://ieeexplore.ieee.org}
+    \item \textbf{Scopus} - \url{http://www.scopus.com}
+\end{itemize}
+A escolha dessas três bases de dados se justifica por serem reconhecidas na comunidade científica, especialmente por abrigarem estudos de relevância sobre computação e engenharia de software.
+As palavras chaves para essa pesquisa foram:
+\begin{itemize}
+    \item Gamificação.
+    \item Engenharia de Software.
+    \item Motivação e Engajamento.
+\end{itemize}
+Os critérios de inclusão e exclusão foram definidos e escritos para direcionar o escopo da pesquisa.
+\subsubsection{Critérios de Inclusão}
+\begin{itemize}
+    \item Artigos relacionados à gamificação aplicada na engenharia de software.
+    \item Artigos relacionados ao processo de gamificação.
+\end{itemize}
+\subsubsection{Critérios de Exclusão}
+\begin{itemize}
+    \item Documentos sem título ou resumo.  
+    \item Artigos completos com menos de quatro páginas.  
+    \item Artigos fora do escopo.  
+    \item Artigos sem acesso online ao texto completo.
+    \item Artigos em idiomas que não seja o inglês. 
+\end{itemize}
+\subsection{Lista de verificação de avaliação de qualidade}
+\textbf{Questões:}
+\begin{enumerate}
+    \item Quão claro e completo é o resumo?  
+    \item Quão relevante é o resumo para o tema de pesquisa?  
+    \item Quão atualizado é o artigo?  
+\end{enumerate}
+\textbf{Respostas:}
+\begin{itemize}
+    \item Muito Alto - Peso: 5
+    \item Alto - Peso: 4
+    \item Médio - Peso: 3
+    \item Baixo - Peso: 2
+    \item Muito Baixo - Peso: 1
+\end{itemize}
+\textbf{Pontuação de Corte:}
+\begin{itemize}
+    \item Pontuação máxima: 15
+    \item Pontuação de Corte: 9
+\end{itemize}
+Para todo artigo encontrado através da string de busca, nas bases pesquisadas foram respondidas as três questões de pesquisa citada anteriormente e atribuída a nota conforme a relevância da resposta no contexto do artigo.
+\subsection{Extração de Dados}
+Após seleção dos artigos conforme a nota de corte as seguintes perguntas foram definidas na extração de dados.
+\begin{enumerate}
+    \item Em qual país foi testado?  
+    \item Qual metodologia de pesquisa foi empregada no estudo?  
+    \item Qual método de coleta de dados foi utilizado?  
+    \item Em qual área da engenharia de software a gamificação foi aplicada?  
+    \item Quais são os benefícios de implementar gamificação na Engenharia de Software?  
+    \item Em qual perfil de equipe as técnicas de gamificação foram implementadas?  
+    \item Em qual metodologia de engenharia de software a gamificação foi empregada?  
+    \item Qual era o tamanho da equipe?  
+    \item Para qual área da sociedade o software foi desenvolvido?  
+    \item Quais técnicas de jogos foram utilizadas?  
+    \item Quais métricas foram mais utilizadas para medir o sucesso da gamificação na engenharia de software?  
+    \item Quais desafios foram associados à implementação de estratégias de gamificação na engenharia de software?  
+    \item Como as técnicas de gamificação podem ser adaptadas para atender às necessidades de equipes diversificadas de engenharia de software?  
+    \item Como as técnicas de gamificação podem ser integradas com métodos tradicionais de engenharia de software para criar uma abordagem híbrida?  
+\end{enumerate}
+\subsection{Condução}
+Com definição clara do protocolo, das regras, escopo, questões de pesquisa e critérios de inclusão e exclusão dos estudos foi iniciada a pesquisa.
+\subsubsection{Importação dos estudos}
+Foram importados os estudos das bases definidas e o seguinte resultado foi obtido:
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \hline
+        \textbf{Base de Dados}     & \textbf{Artigos Importados} \\ \hline
+        ACM Digital Library        & 727                                  \\ 
+        IEEE Digital Library       & 475                                  \\ 
+        Scopus                     & 640                                  \\ 
+        \textbf{Total}             & \textbf{1842}                        \\ \hline
+    \end{tabular}
+    \caption{Número de Artigos Importados por Base de Dados}
+    \label{tab:artigos_importados}
+\end{table}
+
+
+\subsubsection{Seleção de Estudo}
+Após a importação dos 1.842 estudos, foram classificados como duplicados, aceitos ou rejeitados conforme os critérios de inclusão e exclusão definidos anteriormente.
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \hline
+        \textbf{Classificação} & \textbf{Número de Estudos} \\ \hline
+        Aceitos                & 452                       \\ 
+        Rejeitados             & 1132                      \\ 
+        Duplicados             & 258                       \\ \hline
+    \end{tabular}
+    \caption{Classificação dos Estudos}
+    \label{tab:classificacao_estudos}
+\end{table}
+
+\subsubsection{Avaliação da Qualidade}
+Foram aceitos 452 estudos e classificados através da pontuação definidas.
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{ccc}
+        \hline
+        \textbf{Qtd. Artigos} & \textbf{Nota} & \textbf{Porcentagem (\%)} \\ \hline
+        1  & 15  & 0.22\%  \\ 
+        9  & 14  & 1.99\%  \\ 
+        13 & 13  & 2.88\%  \\ 
+        23 & 12  & 5.09\%  \\ 
+        37 & 11  & 8.19\%  \\ 
+        70 & 10  & 15.49\%  \\ 
+        79 & 9   & 17.48\%  \\ 
+        79 & 8   & 17.48\%  \\ 
+        64 & 7   & 14.16\%  \\ 
+        47 & 6   & 10.40\%  \\ 
+        13 & 5   & 2.88\%  \\ 
+        15 & 4   & 3.32\%  \\ 
+        2  & 3   & 0.44\%  \\ \hline
+    \end{tabular}
+    \caption{Quantidade de Artigos por Nota com Porcentagem (Baseada em 452 Artigos Aceitos)}
+    \label{tab:qtd_artigos_nota_aceitos}
+\end{table}
+
+
+\subsubsection{Extração de Dados}
+Após a pontuação, os artigos foram ordenados de forma decrescente. A extração dos dados iniciou-se pelos estudos melhor avaliados, totalizando 83 artigos analisados. A leitura prosseguiu até o ponto em que os trabalhos apresentavam pontuação superior a 10. A gestão e organização das referências foram realizadas por meio da ferramenta Zotero.
+
+\subsubsection{Análise dos dados}
+Os gráficos apresentam uma análise dos artigos importados e aceitos(452) nas bases de dados utilizadas no estudo. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img/Artigos_Base.png}
+    \caption{Gráfico - Artigos Importados por Base}
+    \label{fig:graficoArtigosBase}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\linewidth]{img/Artigos_Aceitos_Base.png}
+    \caption{Gráfico - Artigos Aceitos Por Base}
+    \label{fig:graficoAceitoBase}
+\end{figure}
+
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/Artigos_ano.png}
+        \caption{Gráfico - Artigos aceitos por Ano}
+        \label{fig:graficoArtigosAno}
+\end{figure}
+
+
+\subsection{Resultados da extração de dados}
+A extração de dados dos 83 artigos lidos e revisados  foram analisados no contexto da engenharia de software gamificada.
+\\
+\textbf{País de origem dos estudos:} Artigos classificados conforme o país em que o estudo ou pesquisa foi realizada:
+\\
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lr}
+        \hline
+        \textbf{País} & \textbf{Número de Artigos} \\ \hline
+        Brazil & 8 \\
+        Germany & 3 \\
+        USA & 3 \\
+        Spain & 3 \\
+        Italy & 3 \\
+        Turkey & 2 \\
+        Others, USA & 1 \\
+        Russia & 1 \\
+        Indonesia & 1 \\
+        Japan & 1 \\
+        Portugal & 1 \\
+        Thailand & 1 \\
+        Sem Informação & 19 \\ \hline
+    \end{tabular}
+    \caption{Ranking de Países por Quantidade de Publicações}
+    \label{tab:ranking_publicacoes}
+\end{table}
+
+
+\begin{itemize}
+    \item O Brasil se destacou como o país com grande volume de estudos sobre a aplicação da gamificação na Engenharia de Software. Esse fato pode ser atribuído ao crescente interesse das universidades e empresas brasileiras em explorar novas metodologias para aumentar a eficiência e o engajamento nas equipes de desenvolvimento. A adoção da gamificação em indústrias e instituições de ensino no Brasil também reflete a busca por inovações que não apenas aprimorem a qualidade dos produtos de software, mas também incentivem um ambiente de trabalho mais colaborativo e motivador. Esse cenário sugere uma perspectiva promissora para a utilização da gamificação no contexto industrial e educacional brasileiro, onde há uma necessidade constante de otimização dos processos e das equipes. Outra análise que pode ser observada que devido a  concorrência para contratação de profissionais de empresas estrangeira, obriga as empresas brasileiras a criarem formas de manter os profissionais motivados e engajados através da gamificação. 
+\end{itemize}
+\textbf{Metodologia de pesquisa:} Organização dos estudos por metodologia de pesquisa
+\\
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lr}
+        \hline
+        \textbf{Metodologia de Pesquisa} & \textbf{Número de Artigos} \\ \hline
+        Case study & 12 \\
+        Experiment & 10 \\
+        Experiment, Survey & 7 \\
+        Review & 3 \\
+        Text analysis & 3 \\
+        Survey & 3 \\
+        Interview, Survey & 3 \\
+        Experiment, Interview & 2 \\
+        Case study, Interview, Survey & 2 \\
+        Others & 2 \\
+        Interview & 2 \\
+        Review, Survey & 1 \\
+        Case study, Survey, Text analysis & 1 \\
+        Experiment, Focus group, Interview & 1 \\
+        Case study, Experiment, Survey & 1 \\
+        Experiment, Simulation & 1 \\
+        No information & 1 \\
+        Experiment, Text analysis & 1 \\
+        Survey, Text analysis & 1 \\
+        Case study, Focus group, Survey & 1 \\ \hline
+    \end{tabular}
+    \caption{Metodologias de Pesquisa por Quantidade de Publicações}
+    \label{tab:metodologia_publicacoes}
+\end{table}
+
+\begin{itemize}
+    \item A predominância de estudos de caso como metodologia reflete uma escolha estratégica. Permite os pesquisadores explorem as interações entre equipes, tarefas e elementos de jogo. Além disso, a combinação de métodos quantitativos e qualitativos ajuda a capturar não apenas os resultados objetivos (como produtividade e qualidade do software), mas também percepções subjetivas, como o impacto na moral da equipe, satisfação e níveis de motivação. Essa escolha metodológica permite compreender as múltiplas dimensões dos efeitos da gamificação em ambientes reais.
+\end{itemize}
+%revisar explicar pq olhou todas as áreas para definir a gestão
+\textbf{Áreas da engenharia de software onde a gamificação foi aplicada:}
+\\
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lr}
+        \hline
+        \textbf{Área da Engenharia de Software} & \textbf{Artigos} \\ \hline
+        Software engineering process & 9 \\
+        Software requirements & 7 \\
+        Software testing & 5 \\
+        No Information & 4 \\
+        Software construction & 4 \\
+        Others, Software construction & 2 \\
+        Others & 2 \\
+        Software construction, Software design & 1 \\
+        Software configuration management, Software construction & 1 \\
+        Software engineering models and methods, Software construction & 1 \\
+        Software engineering models and methods & 1 \\
+        Others, Software engineering process & 1 \\
+        Software architecture, Software requirements & 1 \\
+        Software quality & 1 \\
+        Software configuration management, Software engineering process & 1 \\
+        Software construction, Software engineering process & 1 \\
+        Software design, Software engineering models and methods & 1 \\
+        Software maintenance, Software quality, Software testing & 1 \\
+        Others, Software engineering process, Software testing & 1 \\
+        Software architecture & 1 \\
+        Software construction, Software testing & 1 \\
+        Software engineering process, Software quality & 1 \\
+        Software design, Software engineering process, Software quality & 1 \\
+        Software engineering operations, Software engineering process & 1 \\
+        Software engineering models and methods, Software testing & 1 \\
+        Others, Software design & 1 \\
+        Software engineering process, Software requirements & 1 \\
+        Software configuration management, Software construction, Software quality & 1 \\ \hline
+    \end{tabular}
+    \caption{Áreas da Engenharia de Software por Quantidade de Publicações}
+    \label{tab:area_eng_software_publicacoes}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Requisitos de Software:} A aplicação da gamificação na fase de elicitação e gestão de requisitos foi uma das áreas mais exploradas, com o objetivo de engajar os stakeholders e garantir que os requisitos sejam bem definidos e priorizados. A gamificação facilita a colaboração entre as partes interessadas e a equipe de desenvolvimento, promovendo uma comunicação mais fluída.
+    \item \textbf{Design de Software:} Outro foco importante, onde a gamificação foi usada para fomentar a criatividade e a inovação no processo de design. A inclusão de elementos gamificados transformou uma tarefa abstrata em um processo mais interativo e envolvente, incentivando soluções criativas para problemas de design.
+    \item \textbf{Desenvolvimento de Software:} A fase de desenvolvimento também foi alvo da gamificação, com o objetivo de aumentar a produtividade e melhorar a qualidade do código produzido. A gamificação foi utilizada para incentivar boas práticas de desenvolvimento, como revisão de código, testes frequentes e integração contínua. Esse foco reflete a tendência de utilizar a gamificação para reforçar práticas para o desenvolvimento mais eficiente e ágil.
+\end{itemize}
+
+\textbf{Principais objetivos da gamificação em engenharia de software:}
+\\
+        \begin{itemize}
+            \item \textbf{Maior engajamento das equipes:} A gamificação é uma ferramenta para aumentar o engajamento das equipes. A presença de metas, recompensas e desafios torna o trabalho mais estimulante, criando um ambiente onde os membros da equipe sentem progredindo e sendo reconhecidos por suas contribuições. Essa motivação adicional é especialmente importante em equipes de desenvolvimento, onde a monotonia pode levar à perda de produtividade e moral.
+            \item \textbf{Melhoria na qualidade do software:} A gamificação, ao incentivar a repetição de boas práticas e a atenção aos detalhes, pode levar a uma melhoria significativa na qualidade do software. Através de mecanismos de feedback imediato, os desenvolvedores são constantemente lembrados de melhorar suas práticas, resultando em código de maior qualidade e menos erros no produto final.
+            \item \textbf{Colaboração aprimorada:} A gamificação, ao promover a cooperação e o trabalho em equipe, demonstrou melhorar a comunicação entre os membros da equipe. A introdução de elementos colaborativos, como recompensas por realizações coletivas, incentiva a coesão e a troca de conhecimentos, criando um ambiente mais colaborativo e menos competitivo.
+            \item \textbf{Monitoramento e feedback contínuos:} A gamificação possibilita um fluxo constante de feedback. É essencial para o monitoramento e a melhoria contínua de processos. O feedback em tempo real permite  os membros da equipe ajustem suas práticas à medida do avanço do trabalho, criando um ciclo de melhoria contínua para beneficiar os indivíduos e as equipes.
+        \end{itemize}
+
+\textbf{Perfil das equipes:}
+        \begin{itemize}
+            \item \textbf{Equipes pequenas a médias:} A gamificação foi geralmente aplicada em equipes de pequeno a médio porte. É devido à maior facilidade de implementação em equipes menores, onde a colaboração e a comunicação são mais diretas e os efeitos da gamificação são mais visíveis.
+            \item \textbf{Equipes ágeis:} A gamificação foi aplicada em equipes ágeis, como Scrum, onde os ciclos curtos de desenvolvimento e a ênfase no feedback constante se alinham bem com os princípios da gamificação. A utilização de quadros de liderança, recompensas e feedback imediato complementa as práticas ágeis, incentivando a adesão às práticas recomendadas.
+            \item \textbf{Diversidade de experiência:} A gamificação foi aplicada em equipes com diferentes níveis de experiência, promovendo um ambiente de aprendizagem colaborativa. A inclusão de membros juniores em equipes gamificadas também ajudou a criar uma cultura de mentoria e compartilhamento de conhecimento.
+            \item \textbf{Papéis profissionais:} A maioria dos profissionais envolvidos nas implementações de gamificação eram desenvolvedores e analistas de requisitos, refletindo o foco em fases críticas do ciclo de vida do software. Testadores também participaram, principalmente em abordagens gamificadas para testes e controle de qualidade.
+        \end{itemize}
+
+\textbf{Técnicas de gamificação mais utilizadas:}
+        \begin{itemize}
+            \item As técnicas mais populares incluíram \textit{Leaderboards}, \textit{Scoring}, \textit{Badges}, \textit{Challenges} e \textit{Rewards}. Essas técnicas têm como objetivo aumentar a motivação intrínseca e extrínseca dos membros da equipe, oferecendo reconhecimento e recompensas por atingir marcos ou objetivos específicos. Outras técnicas, como \textit{Instant Feedback} e \textit{Progress Bar}, ajudaram a fornecer feedback imediato sobre o desempenho das equipes, garantindo que os membros saibam em tempo real como estão progredindo em relação aos seus objetivos. 
+            \item Técnicas como \textit{Storytelling}, \textit{Avatars} e \textit{Quests} foram menos mencionadas, sendo usadas em contextos mais específicos, onde há a necessidade de uma narrativa mais forte para engajar os usuários.
+        \end{itemize}
+
+\textbf{Métricas para medir o sucesso da gamificação:}
+        \begin{itemize}
+            \item As métricas mais utilizadas incluíram o \textbf{nível de engajamento}, \textbf{feedback dos usuários}, \textbf{qualidade do software}, e \textbf{nível de uso do sistema}. Essas métricas permitiram aos pesquisadores avaliar tanto os aspectos quantitativos quanto qualitativos da implementação da gamificação. O aumento no número de commits ou a melhoria no feedback qualitativo dos membros da equipe foram sinais que a gamificação teve um impacto positivo no ambiente de trabalho.
+        \end{itemize}
+
+\textbf{Principais desafios na implementação da gamificação:}
+        \begin{itemize}
+            \item Os desafios mais comuns incluíram a \textbf{integração limitada com processos existentes}, que pode dificultar a adoção da gamificação em equipes estabelecidas. A \textbf{complexidade no design de jogos eficazes} foi outro desafio, destacando a necessidade de uma abordagem cuidadosa para garantir que os elementos gamificados estejam alinhados com os objetivos do projeto. Além disso, a \textbf{escalabilidade} e a \textbf{sustentabilidade} das soluções gamificadas também foram mencionadas como obstáculos, especialmente em grandes organizações ou projetos de longo prazo.
+        \end{itemize}
+
+\textbf{Adaptação de técnicas de gamificação:}
+        \begin{itemize}
+            \item A adaptação das técnicas de gamificação foi essencial para atender às características das equipes, incluindo a customização de desafios e recompensas para alinhar os níveis de dificuldade e benefícios ao contexto da equipe. Técnicas como feedback contínuo foram aplicadas para reforçar o engajamento e a eficácia do processo.
+        \end{itemize}
+   \end{itemize}
+O uso de gamificação aumenta o engajamento, melhora a qualidade do software e promove a colaboração nas equipes, mas apresenta desafios, como integração limitada e complexidade no design. A gamificação é útil quando adaptada às equipes, especialmente em ambientes ágeis, mas requer customização contínua e feedback. Não foi identificada um estudo para gamificar todos os processos da engenharia de software. Os principais obstáculos são a integração com processos tradicionais, custo e complexidade no design, sendo a adaptação contínua essencial para o sucesso.

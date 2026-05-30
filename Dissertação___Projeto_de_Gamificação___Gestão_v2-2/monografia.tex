@@ -1,0 +1,46 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Classe do documento
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Opções:
+%  - Graduação: bacharelado|engenharia|licenciatura
+%  - Pós-graduação: [qualificacao], mestrado|doutorado, ppca|ppginf
+
+% \documentclass[engenharia]{UnB-CIC}%
+\documentclass[qualificacao,mestrado,ppca]{UnB-CIC}%
+
+\usepackage{pdfpages}% incluir PDFs, usado no apêndice
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Informações do Trabalho
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\orientador{\prof \dr Sérgio Antônio Andrade de Freitas}{UnB}%
+\coordenador[a]{\prof Dra. Edna Dias Canedo}{Universidade de Brasília}%
+\diamesano{14}{fevereiro}{2025}%
+
+\membrobanca{\prof \dr George Marsicano}{UnB}%
+\membrobanca{\prof \dr Paulo Quaresma}{Universidade de Évora}%
+
+\autor{Bruno Mello}{Andrade}%
+
+\titulo{Gamificação na Engenharia de Software: Avaliação do engajamento em equipes de Tecnologia da Informação em Fábrica de Software}%
+
+\palavraschave{Gamificação, Gestão de Projetos, Engenharia de Software, Motivação, Produtividade}%
+\keywords{Gamification, Project Management, Software Engineering, Motivation, Productivity}%
+
+\newcommand{\unbcic}{\texttt{UnB-CIC}}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Texto
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+    \capitulo{1_Introducao}{Introdução}
+    \capitulo{2_Fundamentacao}{Fundamentação Teórica}
+    \capitulo{3_Revisao}{Revisão Sistemática da Literatura}
+    \capitulo{4_Contexto}{Contexto do Estudo de Caso}
+    \capitulo{5_Estudo_de_Caso}{Estudo de Caso}
+    \capitulo{6_Analise_Resultados}{Analise dos Resultados}
+    \capitulo{7_Conclusao}{Conclusão}
+    \apendice{ap_protocolo_rsl}{Protocolo da Revisão Sistemática da Literatura}
+\end{document}
