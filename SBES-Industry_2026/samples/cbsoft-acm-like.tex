@@ -1,0 +1,301 @@
+\documentclass[sigconf,anonymous]{acmart}
+
+%% Using the option "anonymous" will produce "Anonymous Author(s)"
+%% for double-anonymized review. Upon acceptance, remove this option
+%% and set the authors' names and affiliations using the corresponding
+%% commands.
+
+%% CBSoft uses an ACM-like format without the ACM Reference block.
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{} % removes footnote with conference information in first column
+
+%% CBSoft uses an ACM-like format without a copyright note.
+\setcopyright{none}
+
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[SBES 2026]{40th Brazilian Symposium on Software Engineering}{September 8–12, 2026}{São Paulo, SP, Brazil}
+
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{
+  \providecommand\BibTeX{{Bib\TeX}}
+}
+
+%% Only for papers written in PORTUGUESE:
+%% comment out the following three lines
+\renewcommand\abstractname{Resumo}
+\renewcommand\keywordsname{Palavras-chave}
+\renewcommand\refname{Referências}
+\renewcommand{\arraystretch}{1.3}
+
+%% end of the preamble, start of the body of the document source.
+
+\begin{document}
+
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used on the page headers.
+  \title{Gamificação Adaptativa para Governança de Projetos: Um Estudo de Caso em Fábrica de Software de Alta Maturidade}
+
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+  \author{Bruno Mello Andrade}
+  \affiliation{
+    \institution{Engesoftware, Universidade de Brasília (UnB)}
+    \city{Brasília}
+    \country{Brazil}
+  }
+  \email{brunomello.andrade@gmail.com}
+
+  \author{Sérgio Antonio Andrade de Freitas}
+  \affiliation{
+    \institution{Departamento de Ciência da Computação, Universidade de Brasília (UnB)}
+    \city{Brasília}
+    \country{Brazil}
+  }
+  \email{sergiofreitas@unb.br}
+
+%% By default, the full list of authors will be used on the page
+%% headers. This command allows the author to define a more concise list
+%% of authors' names for this purpose.
+  \renewcommand{\shortauthors}{Andrade e Freitas}
+  \renewcommand{\shorttitle}{Gamificação Adaptativa para Governança de Projetos}
+
+%% The abstract is a short summary of the work the paper presents.
+  \begin{abstract}
+    Fábricas de software com alta maturidade (CMMI Nível 5) enfrentam dificuldades para manter o engajamento da liderança nas rotinas de governança devido à pressão por entregas e processos burocráticos em ferramentas legadas. Para mitigar essa resistência, este trabalho propõe e avalia um framework de gamificação adaptativa estruturado para elevar a adesão aos processos sem romper o fluxo de trabalho. Por meio de um estudo empírico de métodos mistos, o perfil motivacional da equipe foi diagnosticado com a escala IMI para priorizar mecânicas lúdicas baseadas no modelo Octalysis, implementadas nativamente no Jira e Confluence. A aplicação do modelo gerou um efeito cascata positivo nas equipes técnicas, resultando na redução de 10\% nas tarefas atrasadas e aumento de 5\% na produtividade global (\textit{throughput}), preservando a qualidade. Apesar da resistência identificada aos mecanismos de colaboração espontânea, a estratégia demonstrou que a integração de elementos recompensadores vinculados a métricas reais garante a fidedignidade dos dados gerenciais e sustenta o modelo de maturidade com custo financeiro e tecnológico contido.
+  \end{abstract}
+
+%% Keywords. The author(s) should pick words that accurately describe
+%% the presented work. Separate the keywords with commas.
+  \keywords{Gamificação, Governança de Projetos, Engenharia de Software, Fábrica de Software, CMMI}
+
+%% This command processes the author, affiliation, and title
+%% information and builds the first part of the formatted document.
+  \frenchspacing
+  \maketitle
+
+  \section{Contexto}
+  O trabalho relata a experiência de um estudo de caso industrial e empírico conduzido em uma fábrica de software brasileira de alta maturidade, com mais de 30 anos de atuação,
+  cerca de 600 colaboradores e com experiência no desenvolvimento de software sob demanda para o setor público. A organização é certificada no modelo de maturidade \textbf{CMMI-DEV Nível 5},
+  o que implica processos operacionais estatisticamente gerenciados, bem definidos e auditáveis.
+  Para suportar essa governança, a infraestrutura tecnológica interna de gerenciamento do ciclo de vida de aplicações (ALM)
+  baseia-se em instâncias locais (\textit{on-premise}) de ferramentas legadas: \textbf{Atlassian Jira} (versão 7.10.2)
+  para os dados quantitativos de Engenharia de Software (backlog, controle de sprint, defeitos e tarefas) e controle de fluxo, e \textbf{Atlassian Confluence} (versão 7.11.10)
+  para documentação de requisitos e rituais ágeis. O estudo concentrou-se na camada de liderança operacional e governança (n=12),
+  composta por Gerentes de Projetos, Prepostos e \textit{Scrum Masters}, que atuam como o elo entre o cliente e a empresa, na gestão, organização do projeto e a execução e acompanhamento da equipe técnica.
+  Nesse cenário de seguir os processos definidos e infraestrutura legada, a organização enfrenta uma dificuldade em manter esses profissionais
+  continuamente engajados com as rotinas de governança. A pressão por entregas, somada à percepção de sobrecarga burocrática resulta em controles frágeis
+  e em uma conformidade superficial, fenômeno que compromete a fidedignidade dos dados gerenciais para tomada de decisão.
+  A premissa da intervenção é que, ao elevar o engajamento da camada de liderança, a disciplina e a produtividade das equipes técnicas subordinadas também sejam impactadas positivamente por um efeito cascata.
+  \subsection{Trabalhos Relacionados}
+  Os estudos relacionados revelam que a gamificação na Engenharia de Software tem sido investigada sob diversas perspetivas para mitigar a resistência a processos burocráticos e aumentar o engajamento das equipes. O mapeamento sistemático desenvolvido por Pedreira \textit{et al.} \cite{pedreira2015}
+  evidencia a amplitude destas aplicações em diferentes subáreas da engenharia, ressaltando a necessidade de maior validação empírica em cenários industriais. Especificamente no âmbito do desenvolvimento e da formação de equipas de trabalho, Muñoz \textit{et al.} \cite{munoz2019}
+  exploraram a introdução de elementos lúdicos para otimizar a coesão dos membros, enquanto Kasahara \textit{et al.} \cite{kasahara2019} propuseram abordagens focadas em motivar engenheiros na escrita de código de alta qualidade. Adicionalmente, Say \textit{et al.} \cite{say2019}
+  avaliaram o impacto de intervenções gamificadas voltadas diretamente para a melhoria de processos de qualidade de software, demonstrando os benefícios práticos obtidos em ambiente organizacional.
+  Apesar do crescimento destas abordagens, a fundamentação teórica alerta que o sucesso de um ecossistema gamificado depende de definições conceptuais claras e de um desenho metodológico criterioso.
+  Nesse sentido, este trabalho apoia-se na conceptualização clássica de Deterding \cite{deterding2012}, que caracteriza a gamificação como o uso de elementos de design de jogos em contextos não lúdicos,
+  alertando que mecânicas focadas estritamente em vigilância ou coerção externa tendem a corroer a motivação intrínseca dos profissionais. Complementando esta perspetiva crítica, a investigação de Freitas \textit{et al.} \cite{freitas2020}
+  reforça a necessidade imperativa de um planeamento estruturado antes de qualquer implantação prática, defendendo que a modelagem das mecânicas deve mapear previamente o perfil motivacional do público-alvo com o auxílio de ferramentas psicométricas,
+  alinhando de forma orgânica e pouco intrusiva os estímulos aos objetivos de governação da fábrica de software.
+  \subsection{Desafio}
+  O desafio central deste estudo foi formulado da seguinte maneira:
+  Como uma fábrica de software de alta maturidade pode elevar o engajamento de seus profissionais com as rotinas de \textbf{governança},
+  utilizando \textbf{práticas de gamificação adaptativa} compatíveis com liderança madura, ferramentas organizacionais legadas e critérios de desempenho orientados a entregas?
+  \section{Solução}
+  Para solucionar a intersecção desses desafios - a resistência comportamental da liderança na governança de projeto,
+  a restrição tecnológica imposta por ferramentas legadas e a limitação financeira para a criação de novos incentivos,
+  foi projetado e implantando um framework adaptativo de gamificação. A arquitetura da intervenção foi desenhada
+  para atuar sem fragmentar o fluxo de trabalho diário das equipes ou onerar os contratos vigentes,
+  ancorando-se em três pilares metodológicos:
+  \begin{enumerate}
+    \item \textbf{Gamificação Adaptativa para Liderança (Abordagem Psicométrica):} Para garantir a aceitação por um público alvo e evitar a "infantilização" do ambiente corporativo, a solução foi fundamentada em dados empíricos. Foi aplicado o instrumento psicométrico \textbf{IMI (\textit{Intrinsic Motivation Inventory})} \cite{ryan2017}, validado pela Teoria da Autodeterminação (SDT)\cite{mcauley1989}. O diagnóstico revelou que os gestores valorizavam essencialmente as dimensões de "Competência" e "Valor/Utilidade". Com base nesses perfis, utilizamos o framework \textbf{Octalysis}\cite{chou2015} para desenhar mecânicas focadas nos \textit{Core Drives} de significado épico e desenvolvimento, abolindo estímulos infantis ou rankings puramente punitivos.
+    \item \textbf{Compatibilidade com Ferramentas Legadas (\textit{Workflow Continuity}):} A principal decisão arquitetural e de usabilidade foi adotar o princípio de Continuidade do Fluxo de Trabalho. A camada lúdica foi sobreposta nativamente na infraestrutura local existente:
+    \begin{itemize}
+      \item \textbf{No Atlassian Jira (v7.10.2):} Foi mapeado eventos via ferramentas nativas e \textit{scripts} customizados para automatizar as regras de pontuação e a captura de dados operacionais em tempo real, tornando a gamificação "invisível" na operação diária, mas visível em seus resultados.
+      \item \textbf{No Atlassian Confluence (v7.11.10):} A proposta foi criar uma camada narrativa e os \textit{dashboards} de reconhecimento, centralizando murais de interação e a visualização transparente do progresso gerencial.
+    \end{itemize}
+    \item \textbf{Critérios de Desempenho Orientados a Entregas:} Para assegurar que o engajamento gerasse produtividade real e não apenas entretenimento, as regras de progressão foram acopladas a métricas de Engenharia de Software. O ganho de recompensas foi condicionado à execução de tarefas de valor para a governança, tais como: o cumprimento de prazos, a mitigação proativa de demandas atrasadas e a atualização dos quadros de \textit{sprints}. Dessa forma, o comportamento estimulado pela gamificação foi convertido em eficiência operacional e previsibilidade de entregas na fábrica de software.
+  \end{enumerate}
+
+  \subsection{Framework Proposto}
+  O framework proposto é estruturado como um \textit{pipeline} de quatro estágios: diagnóstico motivacional, priorização de fatores, alocação de mecanismos, e implementação e implantação.
+  Esta abordagem conecta teorias de motivação consolidadas com a execução técnica nas ferramentas legadas da organização, assegurando uma implantação de baixa intrusão, conforme ilustrado na Figura \ref{fig:fmw}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{framework_process.png}
+    \caption{Visão conceitual do processo de estrutura de gamificação personalizada}
+    \label{fig:fmw}
+    \label{fig:framework_process}
+  \end{figure}
+
+  \subsubsection{Estágio 1: Diagnóstico Motivacional}
+  O primeiro estágio identifica o perfil motivacional da audiência por meio do \textit{Intrinsic Motivation Inventory} (IMI). A aplicação do questionário à equipe revelou que a dimensão "Valor/Utilidade" obteve a maior média (4,69), enquanto a dimensão "Relacionamento" apresentou o menor destaque (4,32). Esse perfil sugere que o público-alvo responde a mecanismos que demonstram utilidade operacional pragmática, manifestando-se de maneira menos proeminente em relação a estímulos estritamente sociais. Os resultados extraídos da aferição empírica são apresentados na Tabela \ref{tab:imi}.
+
+  \begin{table}[htpb]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Perfil Motivacional com a escala IMI}
+    \label{tab:imi}
+    \resizebox{\columnwidth}{!}{% Garante o ajuste perfeito à largura da coluna
+      \begin{tabular}{p{3.5cm} p{7.5cm} c}
+        \hline
+        \textbf{Construto IMI} & \textbf{Breve Descrição} & \textbf{Média (1-7)} \\
+        \hline
+        Valor/Utilidade & Avalia o quanto o profissional percebe a atividade como útil, conferindo propósito direto e utilidade operacional ao seu trabalho. & 4,69 \\
+        Interesse/Prazer & Mede o nível de motivação intrínseca, diversão e o interesse natural gerado pela execução das atividades. & 4,56 \\
+        Competência e Escolha & Reflete a percepção do indivíduo sobre sua própria capacidade técnica (competência) e o seu grau de autonomia (escolha). & 4,50 \\
+        Relacionamento & Afere a importância das interações sociais, afiliação e a criação de vínculos interpessoais no ambiente profissional. & 4,32 \\
+        \hline
+      \end{tabular}
+    }
+  \end{table}
+
+  \subsubsection{Estágio 2: Priorização de Fatores Motivacionais}
+  Nesta fase, os resultados do IMI são traduzidos em um conjunto ordenado de vetores centrais (\textit{core drives}) fundamentados no modelo \textit{Octalysis}. A hierarquização concentra um número maior de mecanismos nos vetores identificados como predominantes, mitigando o risco de investimento em elementos ineficazes para a equipe (Tabela \ref{tab:octalysis}).
+
+  \begin{table}[htpb]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Priorização de Vetores baseada no Perfil da Equipe}
+    \label{tab:octalysis}
+    \resizebox{\columnwidth}{!}{% Garante o ajuste perfeito à largura da coluna
+      \begin{tabular}{c p{4.5cm} p{7.5cm}}
+        \hline
+        \textbf{Ordem} & \textbf{Vetor Octalysis (\textit{Core Drive})} & \textbf{Justificativa Baseada no IMI} \\
+        \hline
+        1º & Significado Épico e Vocação (CD1) & Focado em conferir propósito direto ao trabalho, alinhando-se à dimensão de "Valor/Utilidade" (maior média). \\
+        2º & Empoderamento e Feedback (CD3) & Responde à necessidade de transparência nas entregas e controle dinâmico de escopo. \\
+        3º & Desenvolvimento e Realização (CD2) & Estimula a percepção de competência através de marcos de progresso visíveis. \\
+        4º & Influência Social (CD5) & Recebeu menor prioridade, pois os mecanismos de cunho social manifestaram-se de maneira menos proeminente. \\
+        \hline
+      \end{tabular}
+    }
+  \end{table}
+
+  \subsubsection{Estágio 3: Alocação de Mecanismos e Princípios de Design}
+  O terceiro estágio consiste na alocação operacional das técnicas lúdicas sob a proporção estruturada de 4-3-2-1: quatro mecanismos para Significado Épico, três para Empoderamento, dois para Desenvolvimento e um para Influência Social. A seleção privilegiou interfaces de baixa intrusão e foi norteada por três princípios: (1) Legitimidade profissional, (2) Proporcionalidade motivacional e (3) Continuidade do fluxo de trabalho.
+
+  \subsubsection{Estágio 4: Implementação e Implantação}
+  O último estágio integra os mecanismos aos artefatos de governança já utilizados pelos profissionais (Jira e Confluence), em vez de demandar uma plataforma lúdica autônoma. A arquitetura segregou funções intencionalmente: o Jira centralizou os mecanismos quantitativos e de progressão contínua, enquanto o Confluence suportou os aspectos qualitativos e relacionais, conforme detalhado na Tabela \ref{tab:mecanismos}.
+
+  \begin{table}[htpb]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Alocação de Mecanismos de Gamificação nas Ferramentas Legadas}
+    \label{tab:mecanismos}
+    \resizebox{\columnwidth}{!}{% Garante o ajuste perfeito à largura da coluna
+      \begin{tabular}{p{3.5cm} c p{7.0cm} p{2.0cm}}
+        \hline
+        \textbf{Vetor (\textit{Core Drive})} & \textbf{Qtd.} & \textbf{Mecanismos Implementados} & \textbf{Ferramenta} \\
+        \hline
+        Significado Épico (CD1) & 4 & Narrativa de projeto integrada via HTML. & Jira \\
+        &   & Destaque para profissionais com alto volume de tarefas. & Jira \\
+        &   & Reconhecimento espontâneo entre pares gerido em mural. & Confluence \\
+        &   & Tabela de líderes baseada em reconhecimentos recebidos. & Confluence \\
+        \hline
+        Empoderamento (CD3)     & 3 & Painel consolidado com \textit{status} em tempo real. & Jira \\
+        &   & Representações gráficas do \textit{backlog} para escopo. & Jira \\
+        &   & \textit{Feedback} imediato via comentários institucionais. & Jira \\
+        \hline
+        Desenvolvimento (CD2)   & 2 & Exibição de barras de progresso vinculadas à meta. & Jira \\
+        &   & Concessão de selos visuais baseados em habilidades. & Confluence \\
+        \hline
+        Influência Social (CD5) & 1 & Missões especiais com desafios de alto impacto. & Confluence \\
+        \hline
+      \end{tabular}
+    }
+  \end{table}
+
+  \subsubsection{Ciclos de Avaliação e Recompensas}
+  A materialização da gamificação ocorreu por meio de regras estruturadas em três ciclos de avaliação temporal, garantindo a sustentabilidade da intervenção na rotina da fábrica de software (Tabela \ref{tab:ciclos}).
+
+  \begin{table}[htpb]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Integração com os Ciclos de Avaliação Temporal}
+    \label{tab:ciclos}
+    \resizebox{\columnwidth}{!}{% Garante o ajuste perfeito à largura da coluna
+      \begin{tabular}{p{2.5cm} p{11.0cm}}
+        \hline
+        \textbf{Ciclo Temporal} & \textbf{Foco da Avaliação e Recompensas} \\
+        \hline
+        Quinzenal & Avalia métricas operacionais estritas, concedendo pontos de progressão por \textit{sprints} padronizadas e \textit{backlogs} estimados. \\
+        Mensal & Mensura o engajamento qualitativo, pontuando interações de reconhecimento institucional, conclusão de missões e o desbloqueio de selos. \\
+        Semestral & Atrela o desempenho a recompensas concretas: concessão de dias de folga adicionais com base no ranqueamento, garantindo um sistema de soma positiva. \\
+        \hline
+      \end{tabular}
+    }
+  \end{table}
+
+  \section{Indicadores de Sucesso e Provas de Evidência}
+  O impacto da solução foi validado por meio de uma abordagem de métodos mistos em um ciclo de implantação de um ano, correlacionando indicadores operacionais extraídos automaticamente do Jira com avaliações psicométricas.
+  O "efeito cascata" observado é explicado pela posição estratégica dos 12 líderes da gestão de projeto. A gamificação integrada ao Jira/Confluence condicionou o reconhecimento dos gestores à atualização dos dados de projeto e à resolução de pendências, motivando-os a atuar com maior agilidade no desbloqueio de impedimentos técnicos.
+    \begin{itemize}
+      \item \textbf{Impacto na Resiliência e Produtividade:} A intervenção gamificada no nível gerencial causou um efeito cascata positivo nas equipes de desenvolvimento. Registramos uma \textbf{redução de aproximadamente de 10\% no volume de tarefas pendentes, além do prazo (atrasadas)} e um \textbf{incremento médio de 5\% na produtividade global (\textit{throughput})} das iterações (\textit{sprints}). A aceleração não comprometeu a qualidade, mantendo estáveis as taxas de densidade de defeitos por unidade de trabalho.
+      \item \textbf{Lições Aprendidas empíricas (Assimetria Comportamental):} Como prova de evidência para a Engenharia de Software, o estudo detectou uma dicotomia: A aplicação da gamificação melhorou a adesão a \textbf{processos formais}, mas as mecânicas desenhadas para estimular \textbf{colaboração espontânea} (como fóruns ou murais de elogio) sofreram resistência, demonstrando que a gamificação, neste contexto, não mudou a cultura corporativa extra-rotina no ambiente analisado
+  \end{itemize}
+  \section{Relevância, Impacto e Benefícios para a Indústria}
+  Este trabalho exemplifica o valor da \textbf{interação academia-indústria}, transferindo métodos científicos de design motivacional para a resolução do problema: O abandono de processos sob pressão operacional. Os benefícios e impactos tangíveis para a indústria incluem:
+  \begin{enumerate}
+    \item \textbf{Sustentabilidade de Modelos de Maturidade a Baixo Custo:} O estudo apresenta uma proposta de inovar em conformidade com modelos de maturidade (CMMI) adaptando a "arquitetura de usabilidade" em sistemas legados, sem a necessidade de investimentos em novos software, mantendo o \textit{overhead} tecnológico baixo.
+    \item \textbf{Engenharia de Qualidade de Dados:} Ao converter a obrigação formal em uma experiência recompensadora, o preenchimento de ferramentas de ALM ganha precisão temporal, garantindo maior qualidade nos relatórios gerenciais e gerando mais transparência e atualização dos dados gestão de projetos.
+  \end{enumerate}
+  
+  \section{Ameaças à Validade}
+  Como principal ameaça à validade externa deste estudo, destaca-se a limitação do tamanho amostral, o que restringe a generalização e a extrapolação direta dos resultados.
+  A intervenção gamificada foi avaliada por um grupo focal restrito de 12 líderes de governança, o que representa uma fração muito específica frente ao universo de aproximadamente 600 colaboradores da organização.
+  Por se tratar de uma amostra reduzida e focada em um único perfil de gestão, os achados devem ser interpretados sob a ótica de um estudo exploratório e de viabilidade inicial (projeto piloto).
+  Embora os resultados sejam promissores, pesquisas futuras com amostras mais amplas e perfis diversificados são essenciais para confirmar a eficácia do modelo em larga escala em toda a fábrica de software.
+
+
+
+
+  \begin{thebibliography}{4}
+
+    \bibitem{chou2015}
+    Y. Chou. 2015.
+    \newblock \emph{Actionable Gamification: Beyond Points, Badges, and Leaderboards}.
+    \newblock Octalysis Media.
+
+    \bibitem{ryan2017}
+    R. M. Ryan and E. L. Deci. 2017.
+    \newblock \emph{Self-determination theory: Basic psychological needs in motivation, development, and wellness}.
+    \newblock Guilford Publications, New York.
+
+    \bibitem{mcauley1989}
+    E. McAuley, T. Duncan, and V. V. Tammen. 1989.
+    \newblock Psychometric properties of the intrinsic motivation inventory in a competitive sport setting: A confirmatory factor analysis.
+    \newblock \emph{Research Quarterly for Exercise and Sport}, 60(1):48--58.
+
+    \bibitem{deterding2012}
+    S. Deterding. 2012.
+    \newblock Gamification: designing for motivation.
+    \newblock \emph{Interactions}, 19, 4 (2012), 14--17.
+
+    \bibitem{freitas2020}
+    S. A. A. Freitas \textit{et al}. 2020.
+    \newblock Planejamento e design de gamificação em ambientes de Engenharia de Software.
+    \newblock \emph{Anais do Simpósio Brasileiro de Engenharia de Software (SBES)}, 34, 1 (2020), 100--115.
+
+    \bibitem{pedreira2015}
+    O. Pedreira, F. García, N. Brisaboa, and M. Piattini. 2015.
+    \newblock Gamification in software engineering: A systematic mapping.
+    \newblock \emph{Information and Software Technology}, 57 (2015), 157--168.
+
+    \bibitem{munoz2019}
+    M. Muñoz, A. P. Pérez Negrón, J. Mejia, G. P. Gasca-Hurtado, M. C. Gómez-Alvarez, and L. Hernández. 2019.
+    \newblock Applying gamification elements to build teams for software development.
+    \newblock \emph{IET Software}, 13, 2 (2019), 99--105.
+
+    \bibitem{kasahara2019}
+    R. Kasahara, K. Sakamoto, H. Washizaki, and Y. Fukazawa. 2019.
+    \newblock Applying Gamification to Motivate Students to Write High-Quality Code in Programming Assignments.
+    \newblock In \emph{Proceedings of the 2019 ACM Conference on Innovation and Technology in Computer Science Education} (2019), 92--98.
+
+    \bibitem{say2019}
+    B. Say, H. Altunel, M. Kosa, and M. Koca-Atabey. 2019.
+    \newblock Evaluation of an industrial case of gamification in software quality improvement.
+    \newblock \emph{Software Quality Journal}, 10, 3 (2019), 23--42.
+
+  \end{thebibliography}
+
+\end{document}
