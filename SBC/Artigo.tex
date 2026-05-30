@@ -1,0 +1,224 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% How to use writeLaTeX:
+%
+% You edit the source code here on the left, and the preview on the
+% right shows you the result within a few seconds.
+%
+% Bookmark this page and share the URL with your co-authors. They can
+% edit at the same time!
+%
+% You can upload figures, bibliographies, custom classes and
+% styles using the files menu.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+\usepackage{float}
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc} % Codificação para fontes com suporte a caracteres acentuados
+\usepackage[utf8]{inputenc} % Codificação UTF-8 (necessário apenas para pdflatex)
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{graphicx,url}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage{enumerate}
+\usepackage{multirow}
+\usepackage{soul}
+\usepackage{verbatim}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[shortlabels]{enumitem}
+\usepackage{scalefnt} % pacote para diminuir fonte das tabelas
+\usepackage{comment} % pacote de comentarios
+\usepackage{lscape}
+\usepackage{fancyhdr}
+\usepackage{sbgames}
+\usepackage[super]{nth}
+
+%previne hifenização
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+\sloppy
+
+\input{sbgames_info}
+
+\title{Embedded Gamification for Project Governance: Uncovering Behavioral Asymmetries in High-Maturity Environments}
+\author{OMITTED FOR ANONYMOUS REVIEW\inst{1}, OMITTED FOR ANONYMOUS REVIEW\inst{1}}
+
+\address{Institution Name \\
+City -- State -- Country
+\email{\{author1, author2\}@domain.com}
+}
+
+\begin{document}
+
+        \maketitle
+
+        \begin{abstract}
+                \textbf{Introduction:} Software factories operating under high-maturity models face significant challenges in maintaining engagement with strict, compliance-driven project governance routines. \textbf{Objective:} This study proposes and evaluates a tailored gamification framework integrated into native project management tools to enhance engagement with operational governance without disrupting established workflows. \textbf{Methodology:} An exploratory mixed-methods industrial case study was conducted. We mapped the motivational profile of 12 governance professionals using the Intrinsic Motivation Inventory (IMI) and deployed gamification mechanics via a native toolchain (Jira, Power BI, and Confluence), using historical performance as a pseudo-control baseline. \textbf{Results:} As a feasibility pilot study, the deployment indicated descriptive trends of improvement, including a 10\% reduction in overdue tasks and a 5\% increase in throughput. While operational dashboards proved effective for routine compliance, spontaneous collaborative mechanics faced adoption resistance, highlighting a behavioral asymmetry in how professionals respond to ludic stimuli in highly regulated environments.
+        \end{abstract}
+
+        \section{Introduction}
+        Software factories face the challenge of delivering predictable results within environments characterized by contractual pressure, volatile requirements, and strict governance routines. In this context, professionals such as project managers and Scrum Masters hold the responsibility for maintaining backlog discipline, delivery visibility, and client alignment. However, when these control activities become repetitive and compliance-oriented, organic engagement with internal processes declines, even among technically competent teams. This attrition is amplified in organizations operating under public sector contracts, where audit rituals are rigid and margins for extra incentives are restricted.
+
+        Gamification leverages game design elements in non-game contexts to shape behaviors and stimulate engagement \cite{deterding2012gamification}. However, the literature demonstrates that generic reward systems can generate superficial compliance or induce a focus on point accumulation at the expense of project value \cite{toda2019dark}. The primary weakness in industrial studies lies in applying mechanics unaligned with the team's motivational profile \cite{klock2020tailored}. In high-maturity environments (e.g., CMMI Level 5), this design misalignment acts as an adoption barrier: project leaders reject ludic interventions perceived as dissonant from the operational value of their work.
+
+        To bridge this gap, this paper presents the design and empirical evaluation of a tailored gamification framework tailored for project governance \cite{morschheuser2018how}. The proposed approach articulates three methodological pillars: profile diagnosis via the \textit{Intrinsic Motivation Inventory} (IMI), engagement vector mapping based on the \textit{Octalysis} model, and low-intrusion deployment incorporated into consolidated artifacts within Jira and Confluence. The industrial case study, conducted with governance leaders, establishes three core contributions:
+        \begin{itemize}
+            \item Empirical validation of an architecture that organically inserts gamification into the workspace without requiring parallel platforms;
+            \item Documentation of concrete operational impacts, evidencing mitigation of overdue tasks and throughput gains;
+            \item Design lessons regarding technique limitations, specifically concerning resistance to altering extra-role collaborative behaviors.
+        \end{itemize}
+
+        \section{Related Work}
+
+        \subsection{Gamification in Software Engineering}
+        This paper adopts the classical formulation by Deterding et al. \cite{deterding2012gamification}, describing gamification as the use of game design elements in non-game contexts. In Software Engineering, gamification acts as a mechanism to elevate performance, collaboration, and agile practice adoption \cite{sharma_gamification_2016}. Studies demonstrate efficacy across the Software Development Life Cycle (SDLC): in Requirements Engineering, it reduces ambiguity by engaging stakeholders early \cite{daneva_gamified_2016}; in Development, it fosters code quality \cite{munoz_applying_2019}; and in Quality and Testing, it increases GUI analysis coverage \cite{cacciotto_metric_2021}. Tools like \textit{Habitica} also support managerial decision-making and time-tracking accuracy \cite{de_paula_porto_improving_2019}.
+
+        \subsection{Industrial Evidence and Design Risks}
+        Industrial empirical results remain divergent. Herranz et al. reported performance improvements in software process improvement tasks, though motivation did not increase proportionally \cite{herranz2019}. Ayoup et al. demonstrated in a DevOps study that badge-based gamification accelerated specific practices, but the correlation between badge acquisition and delivery metrics was not uniformly positive \cite{ayoup2022}. Say et al. observed increased awareness during a software quality initiative but reported concerns regarding fairness and workload compatibility \cite{say2023}. Furthermore, Moldon et al. indicate behavioral side effects under misaligned incentive structures, altering developer behavior in undesirable ways \cite{moldon2021}.
+
+        These studies establish two implications. First, gamification in software engineering fails when reduced to transactional points and leaderboards. Second, intervention design must explicitly address organizational culture and the nature of target behaviors. Routine operational behaviors and extra-role collaborative actions respond differently to identical mechanics.
+
+        \subsection{Motivational Alignment and Tailored Gamification}
+        Mitigating engagement decay requires alignment with consolidated motivational theories \cite{morschheuser2018how}. Self-Determination Theory (SDT) \cite{ryan2000self} establishes that human motivation depends on satisfying autonomy, competence, and relatedness. While supportive gamification fosters intrinsic motivation, external rewards perceived as surveillance erode task interest \cite{deterding2012gamification}. Recent literature emphasizes profiling prior to system design \cite{freitas2024systematic}. This study utilizes the \textit{Intrinsic Motivation Inventory} (IMI) \cite{ryan2000intrinsic} to quantify user perceptions, providing the input to confirm whether the design promotes sustainable goal internalization \cite{deci1999extrinsic}.
+
+        Architecturally, the \textit{Octalysis} framework \cite{chou2015} translates this diagnosis into Human-Focused Design mechanics. The model structures experience across eight Core Drives. The gap addressed in this paper lies at this intersection: there is limited evidence on how an empirical motivational profile translates into a tailored gamification framework for industry governance routines utilizing legacy tools and concrete delivery metrics.
+
+        \section{Context and Problem Statement}
+        This empirical study investigated a large-scale software development organization operating in Brazil under high-maturity capability models (e.g., CMMI Level 5). The specific organizational context and tools are maintained within a controlled ecosystem due to public sector compliance requirements. The intervention targeted management and governance professionals (e.g., project managers, Scrum Masters), explicitly excluding the direct technical development workforce.
+
+        This environment poses an operational challenge. While corporate governance routines ensure contractual quality, teams frequently perceive them as bureaucratic overhead. Project management activities---such as sprint tracking and backlog prioritization---lack immediate intrinsic rewards. Consequently, process adherence becomes superficial.
+
+        The central problem formulation is: How can a high-maturity software factory increase engagement with \textbf{governance} routines using \textbf{tailored gamification} practices compatible with senior leadership, legacy organizational tools, and delivery-oriented performance criteria? To investigate this, the intervention addressed the following Research Questions (RQs):
+
+        \begin{itemize}
+            \item \textbf{RQ1:} What are the predominant motivational factors among project governance professionals in the evaluated software factory?
+            \item \textbf{RQ2:} How can these factors structure a gamification model integrated into existing Jira and Confluence workflows?
+            \item \textbf{RQ3:} What are the impacts on operational metrics and team motivation following the framework's pilot deployment?
+        \end{itemize}
+
+        We hypothesize that a tailored gamification design, grounded in the target audience's motivational profile, improves engagement with governance rituals and positively impacts operational metrics without introducing disruptions to consolidated organizational processes.
+
+        \section{Proposed Framework}
+        The proposed framework operates as a multi-stage pipeline: motivational diagnosis, factor prioritization, mechanism allocation, deployment, metrics tracking, and refinement. Figure \ref{fig:framework_process} illustrates the conceptual flow of this architecture.
+
+% 2. Inserção do bloco da figura
+        \begin{figure}[htbp]
+            \centering
+            \includegraphics[width=0.7\textwidth]{framework_process.png}
+            \caption{Conceptual view of the tailored gamification framework process, detailing the pipeline from IMI-based diagnosis to system refinement.}
+            \label{fig:framework_process}
+        \end{figure}
+
+        \subsection{Stage 1: Motivational Diagnosis}
+        The first stage identifies the audience's motivational profile using the IMI \cite{imi_sdt}. Prior to the intervention, we administered the questionnaire to a sample of 12 leadership and governance professionals. The results demonstrated acceptable internal consistency (Cronbach's Alpha = $0.7511$), providing the empirical foundation for architectural decisions.
+
+        \subsection{Stage 2: Motivational Factor Prioritization}
+        The second stage translates the quantitative IMI diagnosis into an ordered set of \textit{core drives} utilizing the \textit{Octalysis} framework \cite{chou2015}. Rather than distributing gamification elements uniformly across all dimensions, the proposed framework adopts a proportional allocation strategy: vectors with higher motivational scores receive a greater concentration of ludic mechanics.
+
+        Table \ref{tab:imi_distribution} details this hierarchical mapping. The dimensions of \textit{Epic Meaning} (CD1) and \textit{Empowerment} (CD3), which align with the highest IMI scores (Value/Utility and Interest/Joy), received the majority of the interventions. This prioritization ensures that the subsequent architectural design focuses directly on the pragmatic and creative factors most valued by the governance team, avoiding the engagement decay typical of generic reward systems.
+
+        \begin{table}[H]
+                \centering
+                \caption{Quantitative distribution and description of gamification mechanics based on IMI scores.}
+                \label{tab:imi_distribution}
+                \footnotesize
+                \begin{tabular}{lp{4.5cm}lcc}
+                        \hline
+                        \textbf{Core Drive (Octalysis)} & \textbf{Brief Description} & \textbf{IMI Scale} & \textbf{Mean} & \textbf{Qty.} \\ \hline
+                        CD1: Epic Meaning & Higher purpose and collective contribution. & Value/Utility & 4.69 & 4 \\
+                        CD3: Empowerment & Creative autonomy and immediate feedback. & Interest/Joy & 4.56 & 3 \\
+                        CD2: Development & Skill mastery and overcoming challenges. & Competence & 4.50 & 2 \\
+                        CD5: Social Influence & Peer recognition and social collaboration. & Relatedness & 4.32 & 1 \\ \hline
+                        \textbf{Total} & & & & \textbf{10} \\ \hline
+                \end{tabular}
+        \end{table}
+
+        \subsection{Stage 3: Mechanism Allocation and Design Principles}
+        The third stage allocates ludic techniques following the prioritization established in the previous phase. To accommodate an audience in a high-maturity environment and the constraints of legacy tools, the design favored low-intrusion interfaces governed by three principles: \textbf{(1) Professional legitimacy}, ensuring mechanics do not feel infantile; \textbf{(2) Motivational proportionality}, aligning rewards with task complexity; and \textbf{(3) Workflow continuity}, avoiding context switching.
+
+        The distribution of these mechanics across the native toolchain, mapped to their respective Octalysis Core Drives, is detailed in Table \ref{tab:gamification_mapping}.
+
+        \begin{table}[htbp]
+                \centering
+                \caption{Mapping of Gamification Mechanics across Octalysis Core Drives and Native Tools.}
+                \label{tab:gamification_mapping}
+                \footnotesize
+                \begin{tabular}{lllc}
+                        \hline
+                        \textbf{Core Drive (Octalysis)} & \textbf{Mechanic} & \textbf{Description / Implementation} & \textbf{Tool} \\ \hline
+                        \multirow{4}{*}{CD1: Epic Meaning} & Narrative & Project storytelling using native HTML widgets. & Jira \\
+                        & Free Lunch & Spontaneous recognition for positive actions. & Confluence \\
+                        & Elitism & Visual highlight for top task-finishers. & Jira \\
+                        & Humanity Hero & Metrics of total peer recognitions received. & Confluence \\ \hline
+                        \multirow{2}{*}{CD2: Development} & Achievements & Visual badges for milestones and skill-up. & Confluence \\
+                        & Progress Bar & Visual sprint goal tracking and completion. & Jira \\ \hline
+                        \multirow{3}{*}{CD3: Empowerment} & Status Overview & Project-wide sprint consolidation and health. & Jira \\
+                        & Instant Feedback & Real-time mural responses and backlog progress. & Jira/Conf. \\
+                        & RT Control & Graphical functional backlog status. & Jira \\ \hline
+                        CD5: Social Influence & Special Mission & Strategic high-impact leadership challenges. & Confluence \\ \hline
+                \end{tabular}
+        \end{table}
+
+        This allocation ensures that high-impact operational drives (CD2 and CD3) are embedded where the primary work occurs (Jira), while cultural and social drives (CD1 and CD5) are fostered in the collaborative documentation space (Confluence).
+        \subsection{Stage 4: Implementation and Deployment}
+        The final stage embeds the theoretical design into daily operations. Instead of a standalone platform, the framework integrates mechanisms directly into Jira and Confluence artifacts. The deployment architecture intentionally segregated functions: Jira centralized quantitative mechanisms linked to delivery progress, while Confluence hosted qualitative social dynamics and narrative representations.
+
+        The gamification execution utilized three temporal evaluation cycles: biweekly (assessing strict operational metrics like standardized sprints), monthly (measuring qualitative engagement like peer recognitions), and semi-annually (tying performance to concrete rewards, such as additional days off).
+
+        \subsection{Design Implications and External Validity}
+        A primary design implication involves bypassing infrastructural constraints. The reliance on legacy \textit{on-premise} instances of Jira and Confluence precluded sophisticated plugins. This technological constraint forced a pragmatic, highly reproducible approach using native features. By anchoring the framework in standard displays, this study substantially broadens its external validity for industrial settings with similar architectural limitations.
+
+        \section{Evaluation Methodology}
+
+        \subsection{Research Design and Sample}
+        This study adopted a mixed-methods industrial case study design. The intervention was structured as a pilot deployment to assess technical viability and map operational effects. The target population comprised 12 project governance professionals allocated to a large-scale contract, acting as mediators of corporate process visibility.
+
+        \subsection{Data Collection and Analysis}
+        Data triangulation relied on three sources: pre-intervention IMI questionnaires, objective operational metrics (overdue tasks, throughput, defects) extracted from Jira via Business Intelligence tools at baseline and post-deployment, and qualitative phenomenological feedback. To mitigate the absence of an isolated control group, we utilized a historical baseline from the same team's performance in the preceding quarters, maintaining team composition stability to isolate the gamification effect. The evaluation relied on descriptive pre- and post-intervention comparisons, abstaining from categorical inferential claims due to the pilot nature of the study.
+
+        \subsection{Ethical Considerations}
+        The design strictly observed organizational legitimacy and transparency. Scoring rules were explicitly documented, linking gamification mechanics solely to mandated contract metrics to mitigate perceptions of surveillance. To prevent cultural friction among senior professionals, the interface maintained a professional aesthetic, avoiding strictly decorative elements.
+
+        \section{Results}
+
+        \subsection{Motivational Profile}
+        The IMI results indicated that the Value/Usefulness dimension obtained the highest mean (4.69), followed by Interest/Enjoyment (4.56), Perceived Competence and Choice (4.50), and Relatedness (4.32). This profile indicates that the target audience responds strongly to mechanisms conferring direct pragmatic utility to their work. Strictly social mechanisms manifested less prominently, consistent with a high-maturity environment evaluated primarily by project predictability.
+
+        \subsection{Mechanism Distribution and Deployment Alignment}
+        The 4-3-2-1 allocation strategy operationalized ten mechanisms strictly conforming to the empirical \textit{Octalysis} vectors. The architectural segregation proved beneficial: Jira absorbed quantitative elements, reducing technological friction, while Confluence supported relational aspects and special missions, respecting established usage cultures.
+
+        \subsection{Descriptive Operational Outcomes and Behavioral Asymmetry}
+        Given the nature of this exploratory pilot study, the evaluation abstains from deterministic inferential claims. However, we observed descriptive trends of improvement in formal process adherence, specifically in delivery control and backlog prioritization. The data indicated a 10\% reduction in overdue tasks and a 5\% average increase in throughput compared to the historical baseline.
+
+        Simultaneously, a significant \textbf{behavioral asymmetry} emerged regarding mechanism efficacy. Routine-operational tasks (related to CD2 and CD3) responded rapidly to the visible metrics provided by structured operational dashboards, which proved highly effective. Conversely, dynamics focused purely on spontaneous social interaction (CD5) faced low adoption, revealing minimal alteration in extra-role collaborative initiatives.
+
+        This evidences that in high-maturity environments, gamification is perceived primarily as a pragmatic tool for operational clarity rather than a social platform. While routine tasks react efficiently to isolated ludic stimuli and visible metrics, fostering spontaneous collaborative engagement requires deeper, long-term cultural shifts.
+
+        \section{Discussion}
+        The operational results corroborate three analytical observations for Software Engineering. First, motivational diagnosis via IMI effectively selects mechanics compatible with industrial contexts, prioritizing pragmatic transparency over purely aesthetic factors. Second, artifact-anchored deployment without peripheral platforms drastically reduces adoption barriers, positioning gamification as a functional extension of agile governance. Third, normative activities respond more efficiently to ludic stimuli than voluntary collaborative behaviors.
+
+        This study distills critical operational recommendations for similar maturity organizations: (1) focus on essential operational processes to preserve professional identity; (2) establish explicit, auditable scoring rules; and (3) differentiate response expectations between short-cycle routines and long-term collaborative culture building.
+
+        \section{Threats to Validity}
+        Internal validity is constrained by the absence of an isolated control group and potential seasonal confounding variables. Regarding construct validity, simultaneous mechanic implementation prevents the statistical isolation of individual element efficacy. Furthermore, conclusions are limited to temporal viability descriptions (six months) without inferential testing. External validity is bounded by the closed ecosystem (legacy tools).
+
+        \section{Conclusion and Future Work}
+        Tailored gamification, integrated directly into native project management toolchains, proved to be a viable, low-intrusion strategy for sustaining governance adherence. As an exploratory pilot study, the descriptive metrics---specifically the 10\% reduction in overdue tasks and the 5\% throughput increase---indicate that profile-driven ludic interventions can act as compliance catalysts in high-maturity environments without disrupting rigorous audit protocols.
+
+        To build upon these foundational findings, future work proposes expanding the framework to heterogeneous contractual scenarios and conducting longitudinal analyses with extended windows for formal inferential efficacy testing. Furthermore, from a computational perspective, we aim to evolve this static, tailored approach into a fully adaptive algorithmic model. This proposed system will dynamically shift mechanics based on real-time engagement telemetry, specifically targeting the sustained stimulation of voluntary cooperation behaviors that proved refractory in this initial phase.
+
+    \bibliographystyle{sbc}
+    \bibliography{referencias} % Substituição do bloco manual pela chamada do arquivo .bib
+
+\end{document}

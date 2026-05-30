@@ -1,0 +1,71 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Artigo_SBC.aux
+The style file: sbc.bst
+I couldn't open database file referencias.bib
+---line 51 of file Artigo_SBC.aux
+ : \bibdata{referencias
+ :                     }
+I'm skipping whatever remains of this command
+I found no database files---while reading file Artigo_SBC.aux
+Warning--I didn't find a database entry for "deterding2012gamification"
+Warning--I didn't find a database entry for "toda2019dark"
+Warning--I didn't find a database entry for "klock2020tailored"
+Warning--I didn't find a database entry for "morschheuser2018how"
+Warning--I didn't find a database entry for "sharma_gamification_2016"
+Warning--I didn't find a database entry for "daneva_gamified_2016"
+Warning--I didn't find a database entry for "munoz_applying_2019"
+Warning--I didn't find a database entry for "cacciotto_metric_2021"
+Warning--I didn't find a database entry for "de_paula_porto_improving_2019"
+Warning--I didn't find a database entry for "herranz2019"
+Warning--I didn't find a database entry for "ayoup2022"
+Warning--I didn't find a database entry for "say2023"
+Warning--I didn't find a database entry for "moldon2021"
+Warning--I didn't find a database entry for "ryan2000self"
+Warning--I didn't find a database entry for "freitas2024systematic"
+Warning--I didn't find a database entry for "ryan2000intrinsic"
+Warning--I didn't find a database entry for "deci1999extrinsic"
+Warning--I didn't find a database entry for "chou2015"
+Warning--I didn't find a database entry for "imi_sdt"
+You've used 0 entries,
+            1935 wiz_defined-function locations,
+            490 strings with 3982 characters,
+and the built_in function-call counts, 17 in all, are:
+= -- 0
+> -- 0
+< -- 0
++ -- 0
+- -- 0
+* -- 0
+:= -- 7
+add.period$ -- 0
+call.type$ -- 0
+change.case$ -- 0
+chr.to.int$ -- 0
+cite$ -- 0
+duplicate$ -- 0
+empty$ -- 1
+format.name$ -- 0
+if$ -- 1
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 0
+newline$ -- 3
+num.names$ -- 0
+pop$ -- 0
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 1
+stack$ -- 0
+substring$ -- 0
+swap$ -- 0
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 0
+width$ -- 0
+write$ -- 2
+(There were 2 error messages)
